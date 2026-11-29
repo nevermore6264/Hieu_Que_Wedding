@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Ribbon } from "@/components/Ribbon";
 import { wedding, type GiftSide } from "@/lib/wedding";
@@ -9,6 +9,7 @@ export function Gift() {
   const [copied, setCopied] = useState("");
   const [open, setOpen] = useState(false);
   const [opening, setOpening] = useState(false);
+  const openTimer = useRef<number | null>(null);
 
   const openBox = () => {
     if (opening || open) return;
@@ -18,11 +19,17 @@ export function Gift() {
       return;
     }
     setOpening(true);
-    window.setTimeout(() => {
+    openTimer.current = window.setTimeout(() => {
       setOpening(false);
       setOpen(true);
-    }, 560);
+    }, 720);
   };
+
+  useEffect(() => {
+    return () => {
+      if (openTimer.current) window.clearTimeout(openTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -136,6 +143,8 @@ function GiftBox({ opening }: { opening: boolean }) {
           <polygon points="236,236 278,212 278,234 236,258" fill="#6d2420" />
         </g>
 
+        <ellipse className="gift-glow" cx="184" cy="184" rx="72" ry="14" fill="#e7c98a" />
+
         <g className="gift-lid">
           <polygon points="92,168 236,168 278,144 134,144" fill="#fbf7f1" />
           <polygon points="92,168 236,168 236,188 92,188" fill="#f0e4d4" />
@@ -163,6 +172,11 @@ function GiftBox({ opening }: { opening: boolean }) {
       </g>
 
       <Sparkle x={214} y={118} delay="0.5s" />
+      <Burst x={168} y={108} dx={-18} dy={-56} delay="0s" />
+      <Burst x={214} y={124} dx={46} dy={-36} delay="0.05s" />
+      <Burst x={132} y={156} dx={-52} dy={-8} delay="0.08s" />
+      <Burst x={248} y={168} dx={40} dy={6} delay="0.04s" />
+      <Burst x={186} y={96} dx={8} dy={-62} delay="0.1s" />
       <defs>
         <filter id="gift-shade" x="-20%" y="-20%" width="150%" height="150%">
           <feDropShadow dx="0" dy="12" stdDeviation="6" floodColor="#3a2416" floodOpacity="0.16" />
@@ -201,6 +215,21 @@ function MiniGift({
 function Sparkle({ x, y, delay }: { x: number; y: number; delay: string }) {
   return (
     <text className="gift-spark" x={x} y={y} fill="#c6aa74" fontSize="16" style={{ animationDelay: delay }}>
+      ✦
+    </text>
+  );
+}
+
+function Burst({ x, y, dx, dy, delay }: { x: number; y: number; dx: number; dy: number; delay: string }) {
+  return (
+    <text
+      className="gift-burst"
+      x={x}
+      y={y}
+      fill="#c6aa74"
+      fontSize="18"
+      style={{ animationDelay: delay, ["--bx" as string]: `${dx}px`, ["--by" as string]: `${dy}px` }}
+    >
       ✦
     </text>
   );

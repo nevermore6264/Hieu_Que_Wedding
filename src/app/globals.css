@@ -1197,17 +1197,20 @@ html:has(.cover) body {
 
 .gift-lid,
 .gift-bow,
-.gift-seal {
+.gift-seal,
+.gift-glow,
+.gift-burst {
   transform-box: fill-box;
   transform-origin: center bottom;
 }
 
 .gift-lid {
-  animation: gift-lid 3.6s ease-in-out infinite;
+  animation: gift-lid 4.2s ease-in-out infinite;
 }
 
 .gift-bow {
-  animation: gift-bow 3.6s ease-in-out infinite;
+  transform-origin: 50% 38%;
+  animation: gift-bow 4.2s ease-in-out infinite;
 }
 
 .gift-seal {
@@ -1215,12 +1218,38 @@ html:has(.cover) body {
   animation: gift-seal 3.2s ease-in-out infinite;
 }
 
+.gift-glow {
+  opacity: 0;
+  animation: gift-glow 4.2s ease-in-out infinite;
+}
+
+.gift-burst {
+  opacity: 0;
+  transform-origin: center;
+}
+
+.gift-art.is-opening .gift-stage {
+  animation: gift-hop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .gift-art.is-opening .gift-lid {
-  animation: gift-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: gift-pop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .gift-art.is-opening .gift-bow {
-  animation: gift-bow-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: gift-bow-pop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gift-art.is-opening .gift-glow {
+  animation: gift-glow-pop 0.72s ease-out forwards;
+}
+
+.gift-art.is-opening .gift-shadow {
+  animation: gift-shadow-pop 0.72s ease-out forwards;
+}
+
+.gift-art.is-opening .gift-burst {
+  animation: gift-burst 0.72s ease-out forwards;
 }
 
 .gift-float {
@@ -1347,33 +1376,55 @@ html:has(.cover) body {
 
 @keyframes gift-breathe {
   50% {
-    translate: 0 -7px;
+    translate: 0 -12px;
   }
 }
 
 @keyframes gift-lid {
   0%,
+  18%,
   100% {
     translate: 0 0;
+    rotate: 0deg;
   }
-  46% {
-    translate: 0 -16px;
+  40%,
+  52% {
+    translate: 0 -48px;
+    rotate: -6deg;
   }
   68% {
-    translate: 0 -7px;
+    translate: 0 -16px;
+    rotate: -2deg;
   }
 }
 
 @keyframes gift-bow {
   0%,
+  18%,
   100% {
     rotate: 0deg;
   }
-  46% {
-    rotate: -4deg;
+  40%,
+  52% {
+    rotate: -9deg;
   }
   68% {
-    rotate: 2.5deg;
+    rotate: 6deg;
+  }
+}
+
+@keyframes gift-glow {
+  0%,
+  18%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  52% {
+    opacity: 0.75;
+  }
+  68% {
+    opacity: 0.2;
   }
 }
 
@@ -1391,16 +1442,87 @@ html:has(.cover) body {
 }
 
 @keyframes gift-pop {
-  to {
-    translate: 0 -42px;
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  62% {
+    translate: 0 -76px;
+    rotate: -12deg;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -104px;
+    rotate: -16deg;
     opacity: 0;
   }
 }
 
 @keyframes gift-bow-pop {
-  to {
-    rotate: -8deg;
-    translate: 0 -8px;
+  0% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  62% {
+    rotate: -10deg;
+    scale: 1.12;
+  }
+  100% {
+    rotate: -16deg;
+    scale: 1.04;
+  }
+}
+
+@keyframes gift-hop {
+  0% {
+    translate: 0 0;
+  }
+  38% {
+    translate: 0 -16px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes gift-glow-pop {
+  0% {
+    opacity: 0.15;
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gift-shadow-pop {
+  38% {
+    opacity: 0.05;
+    scale: 0.68 0.72;
+  }
+  100% {
+    opacity: 0.12;
+    scale: 1;
+  }
+}
+
+@keyframes gift-burst {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.35;
+  }
+  28% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--bx) var(--by);
+    scale: 0.45;
   }
 }
 
@@ -1421,8 +1543,8 @@ html:has(.cover) body {
     rotate: -3deg;
   }
   50% {
-    translate: 0 -12px;
-    rotate: 4deg;
+    translate: 0 -18px;
+    rotate: 6deg;
   }
 }
 
@@ -1535,11 +1657,13 @@ html:has(.cover) body {
 
   .gift-float,
   .gift-spark,
+  .gift-burst,
   .gift-panel,
   .gift-stage,
   .gift-lid,
   .gift-bow,
   .gift-seal,
+  .gift-glow,
   .gift-shadow,
   .gift-hint,
   .gift-side,
