@@ -53,6 +53,8 @@ export function Gift() {
     setCopied(side.id);
   };
 
+  const accountLabel = (account: string) => account.replace(/\s/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
+
   const dialog = (
     <div className="gift-backdrop" role="presentation" onClick={() => setOpen(false)}>
       <div
@@ -63,7 +65,9 @@ export function Gift() {
         onClick={(event) => event.stopPropagation()}
       >
         <header className="gift-panel-head">
+          <span className="gift-panel-rule" aria-hidden />
           <h3 id="hop-qua-mung">Hộp quà mừng</h3>
+          <span className="gift-panel-rule is-flip" aria-hidden />
           <button type="button" className="gift-close" aria-label="Đóng" onClick={() => setOpen(false)}>
             ×
           </button>
@@ -71,7 +75,8 @@ export function Gift() {
         <div className="gift-sides">
           {wedding.gift.sides.map((side) => (
             <article key={side.id} className="gift-side">
-              <h4>{side.title}</h4>
+              <p className="gift-kicker">{side.title}</p>
+              {side.owner.trim() ? <h4>{side.owner}</h4> : null}
               {side.qr.trim() ? (
                 <div className="gift-qr">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,22 +87,20 @@ export function Gift() {
                   Mã QR sẽ được cập nhật
                 </div>
               )}
-              <div className="mt-4 text-sm leading-6 text-ink">
-                {side.bank.trim() ? <p>{side.bank}</p> : null}
-                {side.account.trim() ? <p className="font-medium tracking-wide">{side.account}</p> : null}
-                {side.owner.trim() ? <p className="mt-1">{side.owner}</p> : null}
+              {side.bank.trim() ? <p className="gift-bank">{side.bank}</p> : null}
+              {side.account.trim() ? <p className="gift-account">{accountLabel(side.account)}</p> : null}
+              <div className="gift-actions">
+                {side.qr.trim() ? (
+                  <a className="gift-save" href={side.qr} download={`qr-${side.id}.png`}>
+                    Lưu QR
+                  </a>
+                ) : null}
+                {side.account.trim() ? (
+                  <button type="button" className="gift-save is-copy" onClick={() => copyAccount(side)}>
+                    {copied === side.id ? "Đã sao chép" : "Sao chép số"}
+                  </button>
+                ) : null}
               </div>
-              {side.qr.trim() ? (
-                <a className="gift-save" href={side.qr} download={`qr-${side.id}.png`}>
-                  <span aria-hidden>↓</span>
-                  Lưu QR
-                </a>
-              ) : null}
-              {side.account.trim() ? (
-                <button type="button" className="gift-save" onClick={() => copyAccount(side)}>
-                  {copied === side.id ? "Đã sao chép" : "Sao chép số tài khoản"}
-                </button>
-              ) : null}
             </article>
           ))}
         </div>

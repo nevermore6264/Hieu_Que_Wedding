@@ -61,10 +61,7 @@ export function MusicToggle() {
   const userPaused = useRef(false);
   const wantPlay = useRef(false);
   const indexRef = useRef(0);
-  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [open, setOpen] = useState(false);
-  const track = wedding.playlist[index];
 
   useEffect(() => {
     let cancelled = false;
@@ -164,7 +161,6 @@ export function MusicToggle() {
     const onGesture = (event: Event) => {
       const target = event.target;
       if (target instanceof Element && target.closest(".music-dock")) return;
-      setOpen(false);
       start();
     };
 
@@ -195,28 +191,11 @@ export function MusicToggle() {
     };
   }, []);
 
-  const playAt = (next: number) => {
-    userPaused.current = false;
-    wantPlay.current = true;
-    indexRef.current = next;
-    setIndex(next);
-    setOpen(true);
-    const player = playerRef.current;
-    if (readyRef.current && player && typeof player.loadVideoById === "function") {
-      try {
-        player.loadVideoById(youtubeClip(wedding.playlist[next]));
-      } catch {
-        setPlaying(false);
-      }
-    }
-  };
-
   const onOrb = () => {
     const player = playerRef.current;
-    const controllable = !!player && typeof player.playVideo === "function" && typeof player.getPlayerState === "function";
     const state = window.YT?.PlayerState;
     let current = -1;
-    if (controllable && player) {
+    if (player && typeof player.getPlayerState === "function" && state) {
       try {
         current = player.getPlayerState();
       } catch {
@@ -227,7 +206,6 @@ export function MusicToggle() {
     if (!isPlaying) {
       userPaused.current = false;
       wantPlay.current = true;
-      setOpen(true);
       if (readyRef.current && player && typeof player.playVideo === "function") {
         try {
           player.playVideo();
@@ -235,10 +213,6 @@ export function MusicToggle() {
           setPlaying(false);
         }
       }
-      return;
-    }
-    if (!open) {
-      setOpen(true);
       return;
     }
     userPaused.current = true;
@@ -251,73 +225,50 @@ export function MusicToggle() {
       }
     }
     setPlaying(false);
-    setOpen(false);
   };
 
   return (
     <div className="music-dock">
       <div ref={hostRef} />
-      {open ? (
-        <div className="music-list" role="listbox" aria-label="Danh sách nhạc cưới">
-          {wedding.playlist.map((song, songIndex) => {
-            const current = songIndex === index;
-            return (
-              <button
-                key={song.id}
-                type="button"
-                role="option"
-                aria-selected={current}
-                className={current ? "is-current" : ""}
-                onClick={() => {
-                  if (current && playing) {
-                    userPaused.current = true;
-                    wantPlay.current = false;
-                    const player = playerRef.current;
-                    if (player && typeof player.pauseVideo === "function") {
-                      try {
-                        player.pauseVideo();
-                      } catch {
-                        /* Ignore a player that is still loading. */
-                      }
-                    }
-                    setPlaying(false);
-                    return;
-                  }
-                  playAt(songIndex);
-                }}
-              >
-                <span className="block text-sm">{song.title}</span>
-                <span className={`mt-0.5 block text-[10px] tracking-[0.14em] uppercase ${current ? "text-white/60" : "text-muted"}`}>
-                  {current && playing ? "Đang phát" : song.artist}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
       <button
         type="button"
         onClick={onOrb}
         aria-pressed={playing}
-        aria-expanded={open}
-        aria-label={open ? (playing ? "Tắt nhạc cưới" : "Mở danh sách nhạc cưới") : "Mở danh sách nhạc cưới"}
-        title={track.title}
+        aria-label={playing ? "Tạm dừng nhạc" : "Phát nhạc"}
         className={`music-orb ${playing ? "is-on" : ""}`}
       >
         <span className="music-ripple" aria-hidden />
         <span className="music-ripple music-ripple-late" aria-hidden />
-        {playing ? (
-          <span className="music-bars" aria-hidden>
-            <span />
-            <span />
-            <span />
-          </span>
-        ) : (
-          <span aria-hidden className="font-serif text-lg leading-none">
-            ♪
-          </span>
-        )}
+        {playing ? <MusicNote /> : <MusicStaff />}
       </button>
     </div>
+  );
+}
+
+function MusicNote() {
+  return (
+    <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        d="M11.2 23.6V8.4L24.6 6v12.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="8.4" cy="23.6" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-18 8.4 23.6)" />
+      <ellipse cx="21.8" cy="21.2" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-18 21.8 21.2)" />
+    </svg>
+  );
+}
+
+function MusicStaff() {
+  return (
+    <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M6.5 8.2h19M6.5 12.4h19M6.5 16.6h19M6.5 20.8h19M6.5 25h19" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
+      <path d="M6.5 7.2v18.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <ellipse cx="16.2" cy="18.7" rx="2.8" ry="2" fill="currentColor" transform="rotate(-22 16.2 18.7)" />
+      <path d="M18.5 18.2V10.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
 }

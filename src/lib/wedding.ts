@@ -35,6 +35,8 @@ export type GiftSide = {
 export type Household = {
   id: string;
   title: string;
+  /** Tên ngắn hiện trên thiệp, ví dụ "TDP Yên Đổ". */
+  place: string;
   address: string;
   /** Link Google Maps. Để trống khi chưa có. */
   map: string;
@@ -108,13 +110,15 @@ export const wedding = {
     {
       id: "nha-trai",
       title: "Nhà trai",
-      address: "Tổ dân phố Yên Đổ, phường Duy Tân, tỉnh Ninh Bình",
+      place: "TDP Yên Đô",
+      address: "Phường Duy Tân, tỉnh Ninh Bình",
       map: "https://www.google.com/maps/search/?api=1&query=20.666764,106.020786",
     },
     {
       id: "nha-gai",
       title: "Nhà gái",
-      address: "Thôn Khe Đảng, xã Yên Sơn, tỉnh Tuyên Quang",
+      place: "Thôn Khe Đảng",
+      address: "Xã Yên Sơn, tỉnh Tuyên Quang",
       map: "https://www.google.com/maps/place/C%C3%B4ng+N%C3%B4ng+V%E1%BA%ADn+T%E1%BA%A3i+qu%E1%BA%BF+khe+%C4%90%E1%BA%A3ng/@21.8749533,105.1138581,17.68z/data=!4m6!3m5!1s0x3134ab0031115367:0xe701d111b7fd7291!8m2!3d21.874652!4d105.114103!16s%2Fg%2F11x_2y_m9f",
     },
   ] satisfies Household[],
@@ -176,19 +180,34 @@ export const moments = [
     index: "01",
     title: "Nền trắng",
     text: "Hai người đứng cạnh nhau, một bó hoa và chiếc hộp nhẫn. Đơn giản, và đủ để nhớ.",
-    photo: shot("Q24_4914", 1200, 1800, "Hiếu và Quế đứng trên nền trắng, Quế giơ hoa, Hiếu cầm hộp nhẫn"),
+    photo: shot(
+      "Q24_4914",
+      1200,
+      1800,
+      "Hiếu và Quế đứng trên nền trắng, Quế giơ hoa, Hiếu cầm hộp nhẫn",
+    ),
   },
   {
     index: "02",
     title: "Hoa đỏ",
     text: "Váy bồng, một bó hoa đỏ, và nụ cười nhìn thẳng về phía trước.",
-    photo: shot("Q24_5165", 1200, 1800, "Quế giơ bó hoa đỏ, Hiếu nắm tay cô dâu"),
+    photo: shot(
+      "Q24_5165",
+      1200,
+      1800,
+      "Quế giơ bó hoa đỏ, Hiếu nắm tay cô dâu",
+    ),
   },
   {
     index: "03",
     title: "Lời hứa",
     text: "Trước rèm đỏ, hai người cầm tờ lời hứa. Phần còn lại của câu chuyện là những ngày sẽ tới.",
-    photo: shot("Q24_5448", 1200, 1800, "Hiếu và Quế cầm tờ lời hứa trước rèm đỏ"),
+    photo: shot(
+      "Q24_5448",
+      1200,
+      1800,
+      "Hiếu và Quế cầm tờ lời hứa trước rèm đỏ",
+    ),
   },
 ];
 
@@ -238,7 +257,9 @@ export function displayDate() {
 export function mapsEmbed(address: string, map = "") {
   const direct = map.trim();
   const pin = direct.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
-  const queryParam = direct.match(/[?&]query=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  const queryParam = direct.match(
+    /[?&]query=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/,
+  );
   const at = direct.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
   const pair = pin || queryParam || at;
   const query = pair ? `${pair[1]},${pair[2]}` : address.trim();
