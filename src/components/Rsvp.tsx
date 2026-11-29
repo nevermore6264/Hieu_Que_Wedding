@@ -70,7 +70,7 @@ export function Rsvp() {
       entry.phone ? `Điện thoại: ${entry.phone}` : "",
       `Tham dự: ${attendanceLabel[entry.attendance]}`,
       entry.attendance === "yes" ? `Số người: ${entry.guests}` : "",
-      chosen ? `Buổi lễ: ${chosen}` : "",
+      chosen ? `Buổi: ${chosen}` : "",
       entry.message ? `Lời chúc: ${entry.message}` : "",
     ]
       .filter(Boolean)
@@ -166,8 +166,7 @@ export function Rsvp() {
                     <p className="text-[11px] tracking-[0.28em] text-gold-2 uppercase">{item.eyebrow}</p>
                     <p className="mt-1 font-serif text-2xl leading-none">{item.title}</p>
                     <p className="mt-1 text-sm text-white/70">
-                      {[item.hour, item.venue].filter(Boolean).join(" · ")}
-                      {parts ? ` · tháng ${parts[3]}` : ""}
+                      {[item.hour, item.venue, parts?.[1]].filter(Boolean).join(" · ")}
                     </p>
                     {item.note ? <p className="mt-1 text-sm text-white/45 italic">{item.note}</p> : null}
                   </div>
@@ -258,7 +257,7 @@ export function Rsvp() {
             ) : null}
 
             <fieldset className="mt-8">
-              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Buổi lễ dự kiến tham dự</legend>
+              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Buổi quý khách dự kiến đến</legend>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {wedding.events.map((item) => {
                   const selected = events.includes(item.id);

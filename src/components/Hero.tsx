@@ -74,7 +74,7 @@ export function Hero() {
           ) : null}
           {meal ? (
             <p className="hero-in mt-3 text-sm text-muted" style={{ animationDelay: "0.98s" }}>
-              {meal.hour} {meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} chỉ là bữa ăn.
+              {`${meal.hour} ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} là ${meal.title.toLowerCase()}.`}
             </p>
           ) : null}
         </div>

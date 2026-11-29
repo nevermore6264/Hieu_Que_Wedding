@@ -37,7 +37,7 @@ export type GiftSide = {
 export type Household = {
   id: string;
   title: string;
-  /** Tên ngắn hiện trên thiệp, ví dụ "TDP Yên Đổ". */
+  /** Tên ngắn hiện trên thiệp, ví dụ "TDP Yên Đô". */
   place: string;
   address: string;
   /** Link Google Maps. Để trống khi chưa có. */
@@ -143,7 +143,7 @@ export const wedding = {
       hour: "Chiều",
       venue: "",
       address: "",
-      note: "Chỉ là bữa ăn. Tức ngày 17 tháng 11 năm Bính Ngọ",
+      note: "Nhằm ngày 17 tháng 11 năm Bính Ngọ",
     },
     {
       id: "an-hoi",
@@ -153,7 +153,7 @@ export const wedding = {
       hour: "7:00",
       venue: "Nhà gái",
       address: "Thôn Khe Đảng, Xã Yên Sơn, tỉnh Tuyên Quang",
-      note: "Tức ngày 18 tháng 11 năm Bính Ngọ",
+      note: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
     },
     {
       id: "le-cuoi",
@@ -163,7 +163,7 @@ export const wedding = {
       hour: "14:00",
       venue: "Nhà trai",
       address: "TDP Yên Đô, Phường Duy Tân, tỉnh Ninh Bình",
-      note: "Tức ngày 18 tháng 11 năm Bính Ngọ",
+      note: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
     },
   ] satisfies Ceremony[],
   /**
@@ -292,7 +292,7 @@ export function weddingJsonLd() {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `Lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}`,
-    description: `Chiều 25 tháng 12 năm 2026 là bữa ăn. Lễ ăn hỏi lúc 7:00 ngày 26 tháng 12 năm 2026 tại nhà gái, lễ cưới lúc 14:00 cùng ngày tại nhà trai của ${wedding.groom.name} và ${wedding.bride.name}.`,
+    description: `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. Chiều 25 tháng 12 năm 2026 là bữa ăn. Lễ ăn hỏi lúc 7:00 ngày 26 tháng 12 năm 2026 tại nhà gái. Lễ cưới lúc 14:00 cùng ngày tại nhà trai.`,
     startDate: wedding.dateISO,
     endDate: "2026-12-26T23:59:59+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

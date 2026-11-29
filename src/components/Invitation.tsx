@@ -15,7 +15,7 @@ export function Invitation() {
           </p>
           <p className="mt-5 text-[11px] tracking-[0.38em] text-gold uppercase">Trân trọng kính mời</p>
           <p className="mx-auto mt-6 max-w-xs text-[15px] leading-8">
-            Hai gia đình chúng tôi xin trân trọng kính mời quý khách đến dự lễ cưới của
+            Hai gia đình chúng tôi xin kính mời quý khách đến dự lễ cưới của
           </p>
           <p className="mt-7 font-serif text-4xl leading-tight md:text-5xl">{wedding.groom.name}</p>
           {wedding.groom.parents ? <p className="mt-2 text-sm leading-6 text-muted">{wedding.groom.parents}</p> : null}
@@ -24,7 +24,7 @@ export function Invitation() {
           {wedding.bride.parents ? <p className="mt-2 text-sm leading-6 text-muted">{wedding.bride.parents}</p> : null}
           <Ornament className="mt-7" />
           <p className="mx-auto mt-6 max-w-xs text-[15px] leading-8">
-            Sự hiện diện của quý khách là niềm vui, và là lời chúc phúc quý giá nhất mà chúng tôi mong được đón nhận.
+            Sự hiện diện của quý khách là niềm vui và là lời chúc phúc quý giá nhất mà chúng tôi mong được đón nhận.
           </p>
         </div>
       </div>

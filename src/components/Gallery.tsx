@@ -32,7 +32,7 @@ export function Gallery() {
       <Ribbon>Album ảnh</Ribbon>
       <div className="mx-auto max-w-[1440px] px-4 pt-8 md:px-8 lg:px-12">
         <div className="mx-auto mb-6 max-w-xl text-center">
-          <p className="text-[11px] tracking-[0.38em] text-gold uppercase">{String(count).padStart(2, "0")} khoảnh khắc</p>
+          <p className="text-[11px] tracking-[0.38em] text-gold uppercase">{String(count).padStart(2, "0")} ảnh</p>
           <p className="mt-2 font-serif text-3xl leading-tight font-medium md:text-4xl">Chạm vào ảnh để xem lớn</p>
         </div>
 
