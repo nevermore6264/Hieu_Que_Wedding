@@ -6,7 +6,6 @@ import { wedding, type Ceremony } from "@/lib/wedding";
 
 function Calendar({ event, featured }: { event: Ceremony; featured?: boolean }) {
   const match = event.time.match(/^(.+?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)\s*$/i);
-  const place = event.venue || event.address;
 
   return (
     <article className="text-center">
@@ -25,8 +24,10 @@ function Calendar({ event, featured }: { event: Ceremony; featured?: boolean }) 
       ) : (
         <p className="mt-3 text-sm">{event.time}</p>
       )}
-      {event.note ? <p className="mt-1 text-sm text-muted italic">{event.note}</p> : null}
-      <p className="mt-2 text-sm text-muted italic">{place || "Địa điểm sẽ được cập nhật"}</p>
+      {event.hour ? <p className="mt-4 font-serif text-4xl leading-none">{event.hour}</p> : null}
+      {event.note ? <p className="mt-2 text-sm text-muted italic">{event.note}</p> : null}
+      {event.venue ? <p className="mt-3 font-serif text-2xl">{event.venue}</p> : null}
+      {event.address ? <p className="mt-1 text-sm leading-6 text-muted">{event.address}</p> : null}
     </article>
   );
 }
@@ -39,10 +40,9 @@ export function Events() {
     <section id="lich-trinh" className="paper-ground pb-12">
       <Ribbon>Lịch trình</Ribbon>
       <div className="mx-auto max-w-5xl px-5 pt-10">
-        <p className="text-center text-sm leading-7 text-muted">Giờ và địa điểm từng buổi sẽ được cập nhật.</p>
-        {wedding.weddingPlace.trim() ? <p className="mt-2 text-center text-sm">{wedding.weddingPlace.trim()}</p> : null}
+        {wedding.weddingPlace.trim() ? <p className="text-center text-sm">{wedding.weddingPlace.trim()}</p> : null}
 
-        <div className="mt-10 grid gap-12 md:grid-cols-2 md:items-start">
+        <div className="mt-10 grid gap-12 md:grid-cols-3 md:items-start">
           {others.map((event) => (
             <Calendar key={event.id} event={event} />
           ))}

@@ -11,6 +11,8 @@ export type Ceremony = {
   eyebrow: string;
   title: string;
   time: string;
+  /** Giờ đã chốt, ví dụ "7:00". "Chiều" khi chỉ biết buổi, chưa có giờ. */
+  hour: string;
   venue: string;
   address: string;
   note: string;
@@ -72,8 +74,8 @@ export const wedding = {
     parents: "",
     note: "Một nụ cười, một bó hoa, và lời hẹn ở lại.",
   },
-  /** Mốc đếm ngược: đầu ngày lễ cưới, giờ Việt Nam. */
-  dateISO: "2026-12-26T00:00:00+07:00",
+  /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
+  dateISO: "2026-12-26T14:00:00+07:00",
   dateLabel: "Thứ Bảy, 26 tháng 12, 2026",
   lunarLabel: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
   /** Nơi tổ chức lễ, ví dụ: "Đà Nẵng". Bộ ảnh chụp tại Đà Nẵng, không suy ra địa điểm cưới. */
@@ -134,21 +136,33 @@ export const wedding = {
   ],
   events: [
     {
-      id: "an-hoi",
-      eyebrow: "Lễ hỏi",
-      title: "Lễ ăn hỏi",
+      id: "bua-an",
+      eyebrow: "Chiều 25",
+      title: "Bữa ăn",
       time: "Thứ Sáu, 25 tháng 12, 2026",
+      hour: "Chiều",
       venue: "",
       address: "",
-      note: "Tức ngày 17 tháng 11 năm Bính Ngọ",
+      note: "Chỉ là bữa ăn. Tức ngày 17 tháng 11 năm Bính Ngọ",
+    },
+    {
+      id: "an-hoi",
+      eyebrow: "Sáng 26",
+      title: "Lễ ăn hỏi",
+      time: "Thứ Bảy, 26 tháng 12, 2026",
+      hour: "7:00",
+      venue: "Nhà gái",
+      address: "Thôn Khe Đảng, Xã Yên Sơn, tỉnh Tuyên Quang",
+      note: "Tức ngày 18 tháng 11 năm Bính Ngọ",
     },
     {
       id: "le-cuoi",
       eyebrow: "Lễ chính",
       title: "Lễ cưới",
       time: "Thứ Bảy, 26 tháng 12, 2026",
-      venue: "",
-      address: "",
+      hour: "14:00",
+      venue: "Nhà trai",
+      address: "TDP Yên Đô, Phường Duy Tân, tỉnh Ninh Bình",
       note: "Tức ngày 18 tháng 11 năm Bính Ngọ",
     },
   ] satisfies Ceremony[],
@@ -227,15 +241,6 @@ export const gallery: Photo[] = [
   shot("Q24_5448", 1200, 1800, "Cầm tờ lời hứa"),
 ];
 
-export const albumSpreads: Photo[] = [
-  shot("Q24_4914", 1200, 1800, "Trang đứng cạnh nhau"),
-  shot("Q24_5165", 1200, 1800, "Trang bó hoa đỏ"),
-  shot("Q24_5146", 1200, 1800, "Trang váy bồng"),
-  shot("Q24_4902", 1200, 1800, "Trang giơ hoa"),
-  shot("Q24_5365", 1200, 1800, "Trang trước rèm đỏ"),
-  shot("Q24_5448", 1200, 1800, "Trang lời hứa"),
-];
-
 export function displayDate() {
   if (wedding.dateLabel.trim()) return wedding.dateLabel.trim();
   if (!wedding.dateISO.trim()) return "";
@@ -281,12 +286,13 @@ export function zaloHref(phone: string) {
 export function weddingJsonLd() {
   if (!wedding.dateISO.trim()) return null;
   const place = wedding.weddingPlace.trim();
+  const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
   const siteUrl = wedding.siteUrl.trim().replace(/\/$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `Lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}`,
-    description: `Trân trọng kính mời đến lễ ăn hỏi ngày 25 tháng 12 năm 2026 và lễ cưới ngày 26 tháng 12 năm 2026 của ${wedding.groom.name} và ${wedding.bride.name}.`,
+    description: `Chiều 25 tháng 12 năm 2026 là bữa ăn. Lễ ăn hỏi lúc 7:00 ngày 26 tháng 12 năm 2026 tại nhà gái, lễ cưới lúc 14:00 cùng ngày tại nhà trai của ${wedding.groom.name} và ${wedding.bride.name}.`,
     startDate: wedding.dateISO,
     endDate: "2026-12-26T23:59:59+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -310,6 +316,12 @@ export function weddingJsonLd() {
             address: place,
           },
         }
-      : {}),
+      : {
+          location: {
+            "@type": "Place",
+            name: weddingDay?.venue || "Nhà trai",
+            address: weddingDay?.address || "",
+          },
+        }),
   };
 }

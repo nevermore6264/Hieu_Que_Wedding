@@ -24,7 +24,7 @@ export async function shareCard() {
   const dates = wedding.events
     .map((event) => {
       const parts = ceremonyParts(event.time);
-      return parts ? { title: event.title, ...parts } : null;
+      return parts ? { title: event.title, hour: event.hour, venue: event.venue, ...parts } : null;
     })
     .filter((event) => event !== null);
 
@@ -81,7 +81,7 @@ export async function shareCard() {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  width: 280,
+                  width: 210,
                   marginLeft: index > 0 ? 36 : 0,
                   paddingLeft: index > 0 ? 36 : 0,
                   borderLeft: index > 0 ? "1px solid #c6aa74" : "0 solid transparent",
@@ -101,7 +101,9 @@ export async function shareCard() {
                   <div style={{ fontSize: 72 }}>{event.day}</div>
                   <div style={{ marginLeft: 8, marginBottom: 8, fontSize: 28 }}>{`/${event.month}`}</div>
                 </div>
-                <div style={{ marginTop: 8, fontSize: 20, color: "#74695e" }}>{`${event.weekday} · ${event.year}`}</div>
+                <div style={{ marginTop: 8, fontSize: 18, color: "#74695e" }}>
+                  {event.hour ? `${event.hour}${event.venue ? ` · ${event.venue}` : ""}` : `${event.weekday} · ${event.year}`}
+                </div>
               </div>
             ))}
           </div>

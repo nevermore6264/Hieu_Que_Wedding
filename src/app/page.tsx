@@ -11,7 +11,6 @@ import { Invitation } from "@/components/Invitation";
 import { Moments } from "@/components/Moments";
 import { MusicToggle } from "@/components/MusicToggle";
 import { Nav } from "@/components/Nav";
-import { Photobook } from "@/components/Photobook";
 import { QuoteBand } from "@/components/QuoteBand";
 import { Rsvp } from "@/components/Rsvp";
 import { weddingJsonLd } from "@/lib/wedding";
@@ -37,7 +36,6 @@ export default function HomePage() {
           <Moments />
           <Events />
           <Gallery />
-          <Photobook />
           <QuoteBand />
           <Gift />
           <Rsvp />

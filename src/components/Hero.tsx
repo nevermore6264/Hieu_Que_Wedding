@@ -5,6 +5,7 @@ import { couplePhoto, wedding } from "@/lib/wedding";
 export function Hero() {
   const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
   const asking = wedding.events.find((event) => event.id === "an-hoi");
+  const meal = wedding.events.find((event) => event.id === "bua-an");
 
   return (
     <section
@@ -62,8 +63,18 @@ export function Hero() {
             </p>
           ) : null}
           {asking ? (
-            <p className="hero-in mt-4 text-sm tracking-wide text-muted" style={{ animationDelay: "0.82s" }}>
-              {asking.title} · {asking.time.replace(/^Thứ \S+, /, "")}
+            <p className="hero-in mt-4 text-sm tracking-wide text-ink" style={{ animationDelay: "0.82s" }}>
+              {asking.hour} · {asking.title} · {asking.venue}
+            </p>
+          ) : null}
+          {weddingDay?.hour ? (
+            <p className="hero-in mt-1 text-sm tracking-wide text-ink" style={{ animationDelay: "0.9s" }}>
+              {weddingDay.hour} · {weddingDay.title} · {weddingDay.venue}
+            </p>
+          ) : null}
+          {meal ? (
+            <p className="hero-in mt-3 text-sm text-muted" style={{ animationDelay: "0.98s" }}>
+              {meal.hour} {meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} chỉ là bữa ăn.
             </p>
           ) : null}
         </div>

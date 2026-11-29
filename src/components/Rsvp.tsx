@@ -62,7 +62,7 @@ export function Rsvp() {
   const summaryOf = (entry: Entry) => {
     const chosen = wedding.events
       .filter((event) => entry.events.includes(event.id))
-      .map((event) => event.time || event.title)
+      .map((event) => [event.hour, event.title, event.venue].filter(Boolean).join(" · "))
       .join(", ");
     return [
       `Xác nhận tham dự ${wedding.groom.shortName} & ${wedding.bride.shortName}`,
@@ -156,24 +156,21 @@ export function Rsvp() {
               </div>
             )}
           </div>
-          <div className="relative mt-8 grid gap-3 sm:grid-cols-2">
+          <div className="relative mt-8 grid gap-3">
             {wedding.events.map((item) => {
               const parts = item.time.match(/^(.*?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)/i);
               return (
-                <div key={item.id} className="border border-white/15 px-4 py-4">
-                  <p className="text-[11px] tracking-[0.28em] text-gold-2 uppercase">{item.eyebrow}</p>
-                  {parts ? (
-                    <p className="mt-2 flex items-end gap-3">
-                      <span className="font-serif text-5xl leading-none">{parts[2]}</span>
-                      <span className="pb-1 text-sm text-white/70">
-                        tháng {parts[3]}
-                        <span className="mt-0.5 block text-white/45">{parts[1]}</span>
-                      </span>
+                <div key={item.id} className="flex items-center gap-4 border border-white/15 px-4 py-4">
+                  {parts ? <p className="w-14 shrink-0 font-serif text-5xl leading-none">{parts[2]}</p> : null}
+                  <div>
+                    <p className="text-[11px] tracking-[0.28em] text-gold-2 uppercase">{item.eyebrow}</p>
+                    <p className="mt-1 font-serif text-2xl leading-none">{item.title}</p>
+                    <p className="mt-1 text-sm text-white/70">
+                      {[item.hour, item.venue].filter(Boolean).join(" · ")}
+                      {parts ? ` · tháng ${parts[3]}` : ""}
                     </p>
-                  ) : (
-                    <p className="mt-2 font-serif text-2xl">{item.title}</p>
-                  )}
-                  {item.note ? <p className="mt-2 text-sm text-white/55 italic">{item.note}</p> : null}
+                    {item.note ? <p className="mt-1 text-sm text-white/45 italic">{item.note}</p> : null}
+                  </div>
                 </div>
               );
             })}
@@ -278,6 +275,9 @@ export function Rsvp() {
                         <span className={`h-2.5 w-2.5 rotate-45 ${selected ? "bg-gold" : "border border-gold/40"}`} aria-hidden />
                       </span>
                       <span className="mt-2 block font-serif text-2xl">{item.title}</span>
+                      <span className="mt-1 block text-sm text-muted">
+                        {[item.hour, item.venue].filter(Boolean).join(" · ")}
+                      </span>
                       <span className="mt-1 block text-sm text-muted">{item.time}</span>
                     </label>
                   );

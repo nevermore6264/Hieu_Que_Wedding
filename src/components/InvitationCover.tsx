@@ -24,6 +24,7 @@ export function InvitationCover() {
   const [opening, setOpening] = useState(false);
   const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
   const welcome = wedding.events.find((event) => event.id === "an-hoi");
+  const meal = wedding.events.find((event) => event.id === "bua-an");
 
   useEffect(() => {
     if (opened) return;
@@ -111,8 +112,14 @@ export function InvitationCover() {
             <p className="mt-1 text-sm text-white/55 italic">{wedding.lunarLabel}</p>
           ) : null}
           {welcome ? (
-            <p className="mt-3 text-xs tracking-wide text-white/55">
-              {welcome.title} · {welcome.time.replace(/^Thứ \S+, /, "")}
+            <p className="mt-3 text-xs tracking-wide text-white/70">
+              {welcome.hour} {welcome.title.toLowerCase()} tại {welcome.venue.toLowerCase()}
+              {weddingDay?.hour ? ` · ${weddingDay.hour} ${weddingDay.title.toLowerCase()} tại ${weddingDay.venue.toLowerCase()}` : ""}
+            </p>
+          ) : null}
+          {meal ? (
+            <p className="mt-1 text-xs text-white/45">
+              {meal.hour} {meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} chỉ là bữa ăn.
             </p>
           ) : null}
           <p className="mt-5 text-[11px] uppercase tracking-[0.42em] text-gold-2">Thân mời</p>

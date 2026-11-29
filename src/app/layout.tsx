@@ -19,7 +19,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const title = `Thiệp mời lễ cưới của ${wedding.groom.name} & ${wedding.bride.name}`;
-const description = `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. Lễ ăn hỏi ngày 25 tháng 12 năm 2026, lễ cưới ngày 26 tháng 12 năm 2026.`;
+const description = `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. Chiều 25 tháng 12 năm 2026 là bữa ăn. Lễ ăn hỏi lúc 7:00 ngày 26 tháng 12 tại nhà gái, lễ cưới lúc 14:00 tại nhà trai.`;
 const siteUrl = wedding.siteUrl.trim().replace(/\/$/, "");
 
 export const metadata: Metadata = {
