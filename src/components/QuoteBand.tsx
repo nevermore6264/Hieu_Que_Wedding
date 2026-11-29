@@ -8,7 +8,7 @@ export function QuoteBand() {
       <ParallaxPhoto
         src={quotePhoto.src}
         alt={quotePhoto.alt}
-        className="object-cover object-[center_45%]"
+        className="object-cover object-[center_22%]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
       <div className="relative flex h-full min-h-[520px] items-end px-6 pb-16">

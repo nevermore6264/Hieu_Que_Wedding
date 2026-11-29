@@ -1165,9 +1165,9 @@ html:has(.cover) body {
   cursor: pointer;
 }
 
-.gift-open:hover .gift-art,
-.gift-open:focus-visible .gift-art {
-  translate: 0 -8px;
+.gift-open:hover .gift-stage,
+.gift-open:focus-visible .gift-stage {
+  translate: 0 -10px;
 }
 
 .gift-open:focus-visible {
@@ -1179,10 +1179,53 @@ html:has(.cover) body {
   width: min(21rem, 86vw);
   height: auto;
   overflow: visible;
-  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-shadow {
+  opacity: 0.12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gift-shadow 4.6s ease-in-out infinite;
+}
+
+.gift-stage {
+  transform-box: fill-box;
+  transform-origin: center 78%;
+  animation: gift-breathe 4.6s ease-in-out infinite;
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-lid,
+.gift-bow,
+.gift-seal {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.gift-lid {
+  animation: gift-lid 3.6s ease-in-out infinite;
+}
+
+.gift-bow {
+  animation: gift-bow 3.6s ease-in-out infinite;
+}
+
+.gift-seal {
+  transform-origin: center;
+  animation: gift-seal 3.2s ease-in-out infinite;
+}
+
+.gift-art.is-opening .gift-lid {
+  animation: gift-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gift-art.is-opening .gift-bow {
+  animation: gift-bow-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .gift-float {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: gift-float 5.2s ease-in-out infinite;
 }
 
@@ -1196,6 +1239,7 @@ html:has(.cover) body {
   margin-top: 0.15rem;
   color: var(--color-muted);
   font-size: 0.92rem;
+  animation: gift-hint 2.4s ease-in-out infinite;
 }
 
 .gift-backdrop {
@@ -1207,6 +1251,7 @@ html:has(.cover) body {
   justify-content: center;
   padding: 1.25rem;
   background: rgba(20, 17, 14, 0.55);
+  animation: gift-fade 0.35s ease;
 }
 
 .gift-panel {
@@ -1261,6 +1306,11 @@ html:has(.cover) body {
 
 .gift-side {
   text-align: center;
+  animation: gift-card 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gift-side:nth-child(2) {
+  animation-delay: 0.12s;
 }
 
 .gift-side h4 {
@@ -1295,27 +1345,127 @@ html:has(.cover) body {
   font-size: 0.82rem;
 }
 
-@keyframes gift-float {
+@keyframes gift-breathe {
   50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes gift-lid {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  46% {
+    translate: 0 -16px;
+  }
+  68% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes gift-bow {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  46% {
+    rotate: -4deg;
+  }
+  68% {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes gift-seal {
+  50% {
+    scale: 1.08;
+  }
+}
+
+@keyframes gift-shadow {
+  50% {
+    opacity: 0.07;
+    scale: 0.84 0.9;
+  }
+}
+
+@keyframes gift-pop {
+  to {
+    translate: 0 -42px;
+    opacity: 0;
+  }
+}
+
+@keyframes gift-bow-pop {
+  to {
+    rotate: -8deg;
     translate: 0 -8px;
   }
 }
 
-@keyframes gift-twinkle {
+@keyframes gift-hint {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
   50% {
-    opacity: 0.2;
-    scale: 0.65;
+    opacity: 1;
+  }
+}
+
+@keyframes gift-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -3deg;
+  }
+  50% {
+    translate: 0 -12px;
+    rotate: 4deg;
+  }
+}
+
+@keyframes gift-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.15;
+    scale: 0.55;
+    rotate: 20deg;
+  }
+}
+
+@keyframes gift-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gift-card {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 
 @keyframes gift-in {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 22px;
+    scale: 0.94;
   }
   to {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
   }
 }
 
@@ -1385,7 +1535,20 @@ html:has(.cover) body {
 
   .gift-float,
   .gift-spark,
-  .gift-panel {
+  .gift-panel,
+  .gift-stage,
+  .gift-lid,
+  .gift-bow,
+  .gift-seal,
+  .gift-shadow,
+  .gift-hint,
+  .gift-side,
+  .gift-backdrop {
     animation: none !important;
+  }
+
+  .gift-open:hover .gift-stage,
+  .gift-open:focus-visible .gift-stage {
+    translate: none;
   }
 }

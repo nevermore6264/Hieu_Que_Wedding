@@ -8,6 +8,21 @@ import { wedding, type GiftSide } from "@/lib/wedding";
 export function Gift() {
   const [copied, setCopied] = useState("");
   const [open, setOpen] = useState(false);
+  const [opening, setOpening] = useState(false);
+
+  const openBox = () => {
+    if (opening || open) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setOpen(true);
+      return;
+    }
+    setOpening(true);
+    window.setTimeout(() => {
+      setOpening(false);
+      setOpen(true);
+    }, 560);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -87,8 +102,8 @@ export function Gift() {
     <section id="mung-cuoi" className="paper-ground pb-16">
       <Ribbon>Mừng cưới</Ribbon>
       <div className="mx-auto max-w-3xl px-5 pb-4 text-center">
-        <button type="button" className="gift-open" aria-label="Mở hộp mừng cưới" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-          <GiftBox />
+        <button type="button" className="gift-open" aria-label="Mở hộp mừng cưới" aria-haspopup="dialog" aria-expanded={open} onClick={openBox}>
+          <GiftBox opening={opening} />
           <span className="gift-hint">Nhấn để mở</span>
         </button>
         <p className="mx-auto mt-6 max-w-xl text-[15px] leading-7 text-muted">{wedding.gift.note}</p>
@@ -98,10 +113,10 @@ export function Gift() {
   );
 }
 
-function GiftBox() {
+function GiftBox({ opening }: { opening: boolean }) {
   return (
-    <svg className="gift-art" viewBox="0 0 360 390" aria-hidden="true">
-      <ellipse cx="180" cy="352" rx="108" ry="14" fill="#8e2f2b" opacity="0.12" />
+    <svg className={`gift-art${opening ? " is-opening" : ""}`} viewBox="0 0 360 390" aria-hidden="true">
+      <ellipse className="gift-shadow" cx="180" cy="352" rx="108" ry="14" fill="#8e2f2b" />
       <MiniGift x={78} y={78} delay="0s" face="#f7f1e6" ribbon="#8e2f2b" />
       <Sparkle x={118} y={68} delay="0.2s" />
       <MiniGift x={236} y={62} delay="0.8s" face="#e7efe4" ribbon="#6e8f62" />
@@ -112,34 +127,40 @@ function GiftBox() {
       <MiniGift x={96} y={278} delay="1.6s" face="#e7efe4" ribbon="#6e8f62" />
       <MiniGift x={262} y={268} delay="1s" face="#f6e4e2" ribbon="#8e2f2b" />
 
-      <g filter="url(#gift-shade)">
-        <polygon points="236,188 278,164 278,292 236,316" fill="#eadcc8" />
-        <polygon points="92,188 236,188 236,316 92,316" fill="#f8f3ea" />
-        <polygon points="92,168 236,168 278,144 134,144" fill="#fbf7f1" />
-        <polygon points="92,168 236,168 236,188 92,188" fill="#f0e4d4" />
-        <polygon points="152,188 176,188 176,316 152,316" fill="#8e2f2b" />
-        <polygon points="92,236 236,236 236,258 92,258" fill="#8e2f2b" />
-        <polygon points="236,236 278,212 278,234 236,258" fill="#6d2420" />
-        <polygon points="152,168 176,168 192,144 168,144" fill="#8e2f2b" />
-        <polygon points="134,156 278,156 278,168 236,180 92,180 92,168" fill="#a34742" opacity="0.95" />
-      </g>
+      <g className="gift-stage">
+        <g className="gift-body" filter="url(#gift-shade)">
+          <polygon points="236,188 278,164 278,292 236,316" fill="#eadcc8" />
+          <polygon points="92,188 236,188 236,316 92,316" fill="#f8f3ea" />
+          <polygon points="152,188 176,188 176,316 152,316" fill="#8e2f2b" />
+          <polygon points="92,236 236,236 236,258 92,258" fill="#8e2f2b" />
+          <polygon points="236,236 278,212 278,234 236,258" fill="#6d2420" />
+        </g>
 
-      <g>
-        <path d="M164 146C146 146 112 124 124 104c10-16 34-8 40 22" fill="#8e2f2b" />
-        <path d="M164 142C150 138 128 124 136 112c6-8 20-2 28 16" fill="#a85a54" />
-        <path d="M164 146C182 146 216 124 204 104c-10-16-34-8-40 22" fill="#8e2f2b" />
-        <path d="M164 142C178 138 200 124 192 112c-6-8-20-2-28 16" fill="#a85a54" />
-        <path d="M154 152c-6 28-16 48-28 58" fill="none" stroke="#8e2f2b" strokeWidth="11" strokeLinecap="round" />
-        <path d="M174 152c6 28 18 46 32 54" fill="none" stroke="#8e2f2b" strokeWidth="11" strokeLinecap="round" />
-        <circle cx="164" cy="148" r="11" fill="#6d2420" />
-        <circle cx="164" cy="148" r="4.5" fill="#c6aa74" />
-      </g>
+        <g className="gift-lid">
+          <polygon points="92,168 236,168 278,144 134,144" fill="#fbf7f1" />
+          <polygon points="92,168 236,168 236,188 92,188" fill="#f0e4d4" />
+          <polygon points="152,168 176,168 192,144 168,144" fill="#8e2f2b" />
+          <polygon points="134,156 278,156 278,168 236,180 92,180 92,168" fill="#a34742" opacity="0.95" />
+          <g className="gift-bow">
+            <path d="M164 146C146 146 112 124 124 104c10-16 34-8 40 22" fill="#8e2f2b" />
+            <path d="M164 142C150 138 128 124 136 112c6-8 20-2 28 16" fill="#a85a54" />
+            <path d="M164 146C182 146 216 124 204 104c-10-16-34-8-40 22" fill="#8e2f2b" />
+            <path d="M164 142C178 138 200 124 192 112c-6-8-20-2-28 16" fill="#a85a54" />
+            <path d="M154 152c-6 28-16 48-28 58" fill="none" stroke="#8e2f2b" strokeWidth="11" strokeLinecap="round" />
+            <path d="M174 152c6 28 18 46 32 54" fill="none" stroke="#8e2f2b" strokeWidth="11" strokeLinecap="round" />
+            <circle cx="164" cy="148" r="11" fill="#6d2420" />
+            <circle cx="164" cy="148" r="4.5" fill="#c6aa74" />
+          </g>
+        </g>
 
-      <circle cx="164" cy="286" r="22" fill="#f8f3ea" stroke="#b08950" strokeWidth="2" />
-      <circle cx="164" cy="286" r="17" fill="none" stroke="#8e2f2b" strokeWidth="1" />
-      <text x="164" y="293" textAnchor="middle" fill="#8e2f2b" fontSize="16" fontFamily="serif">
-        囍
-      </text>
+        <g className="gift-seal">
+          <circle cx="164" cy="286" r="22" fill="#f8f3ea" stroke="#b08950" strokeWidth="2" />
+          <circle cx="164" cy="286" r="17" fill="none" stroke="#8e2f2b" strokeWidth="1" />
+          <text x="164" y="293" textAnchor="middle" fill="#8e2f2b" fontSize="16" fontFamily="serif">
+            囍
+          </text>
+        </g>
+      </g>
 
       <Sparkle x={214} y={118} delay="0.5s" />
       <defs>

@@ -156,80 +156,65 @@ export const wedding = {
 };
 
 export const heroPhoto = shot(
-  "13x185",
-  1800,
+  "Q24_4914",
   1200,
-  "Trần Trung Hiếu bế Tướng Thị Quế trong ánh hoàng hôn",
+  1800,
+  "Trần Trung Hiếu và Tướng Thị Quế đứng cạnh nhau trên nền trắng",
 );
 
-export const couplePhoto = shot(
-  "60x902",
-  1140,
-  1800,
-  "Chân dung cưới của Trần Trung Hiếu và Tướng Thị Quế",
-);
+export const couplePhoto = heroPhoto;
 
 export const quotePhoto = shot(
-  "le-dsc_7000",
-  1800,
+  "Q24_5369",
   1200,
-  "Hiếu và Quế nắm tay lúc trời chập choạng",
+  1800,
+  "Hiếu và Quế nhìn nhau trước rèm đỏ",
 );
 
 export const moments = [
   {
     index: "01",
     title: "Nền trắng",
-    text: "Giữa phông nền trắng và một bó hoa nhỏ, hai người đứng cạnh nhau. Đơn giản, và đủ để nhớ.",
-    photo: shot("13x184", 1200, 1800, "Quế trong váy ren, Hiếu mặc vest đen trên nền trắng"),
+    text: "Hai người đứng cạnh nhau, một bó hoa và chiếc hộp nhẫn. Đơn giản, và đủ để nhớ.",
+    photo: shot("Q24_4914", 1200, 1800, "Hiếu và Quế đứng trên nền trắng, Quế giơ hoa, Hiếu cầm hộp nhẫn"),
   },
   {
     index: "02",
-    title: "Giữa vườn",
-    text: "Cỏ, nắng và một cái ôm. Những buổi chiều đẹp thường không cần nhiều hơn thế.",
-    photo: shot("13x182", 1800, 1200, "Hiếu và Quế cười cùng nhau trong khu vườn"),
+    title: "Hoa đỏ",
+    text: "Váy bồng, một bó hoa đỏ, và nụ cười nhìn thẳng về phía trước.",
+    photo: shot("Q24_5165", 1200, 1800, "Quế giơ bó hoa đỏ, Hiếu nắm tay cô dâu"),
   },
   {
     index: "03",
-    title: "Khi trời đổ nắng",
-    text: "Họ vẫn nắm tay khi bầu trời chuyển màu. Phần còn lại của câu chuyện là những ngày sẽ tới.",
-    photo: shot("le-dsc_6684", 1140, 1800, "Hiếu và Quế dạo bước bên hồ lúc hoàng hôn"),
+    title: "Lời hứa",
+    text: "Trước rèm đỏ, hai người cầm tờ lời hứa. Phần còn lại của câu chuyện là những ngày sẽ tới.",
+    photo: shot("Q24_5448", 1200, 1800, "Hiếu và Quế cầm tờ lời hứa trước rèm đỏ"),
   },
 ];
 
 export const gallery: Photo[] = [
-  shot("le-dsc_6684", 1140, 1800, "Dạo bước bên hồ lúc hoàng hôn"),
-  shot("13x185", 1800, 1200, "Bế bổng giữa trời chiều"),
-  shot("13x183", 1200, 1800, "Khoảnh khắc dịu dàng trên nền sáng"),
-  shot("le-qdd04660", 1800, 1200, "Bên chiếc xe cổ"),
-  shot("le-qdd05362", 1200, 1800, "Nụ cười trong váy cưới"),
-  shot("13x182", 1800, 1200, "Cười giữa khu vườn"),
-  shot("le-dsc_6842", 1200, 1800, "Nụ hôn bên bờ nước"),
-  shot("le-qdd04747", 1200, 1800, "Vẫy tay trên xe cổ"),
-  shot("le-dsc_7000", 1800, 1200, "Nhảy cùng nhau lúc chập choạng"),
-  shot("60x901", 1140, 1800, "Ảnh toàn thân với vest trắng"),
-  shot("13x181", 1800, 1200, "Đứng cạnh xe cổ trước nhà"),
-  shot("le-qdd04834", 1200, 1800, "Ngồi giữa vườn xanh"),
-  shot("le-dsc_6985", 1200, 1800, "Ánh mắt lúc mặt trời lặn"),
-  shot("13x184", 1200, 1800, "Váy ren và vest đen"),
-  shot("le-qdd04619", 1200, 1800, "Chụp cùng chiếc xe cổ"),
-  shot("le-qdd05022", 1200, 1800, "Vòng tay trên nền sáng"),
-  shot("le-dsc_6634", 1140, 1800, "Cầm tay đi trên bãi cỏ"),
-  shot("le-qdd04686", 1200, 1800, "Ngồi trên xe với bó hoa loa kèn"),
-  shot("60x902", 1140, 1800, "Chân dung cưới vest trắng và váy đuôi cá"),
+  shot("Q24_4914", 1200, 1800, "Đứng cạnh nhau trên nền trắng"),
+  shot("Q24_5165", 1200, 1800, "Giơ bó hoa đỏ"),
+  shot("Q24_5146", 1200, 1800, "Váy bồng và hoa đỏ"),
+  shot("Q24_4902", 1200, 1800, "Giơ hoa cao"),
+  shot("Q24_4963", 1200, 1800, "Cùng làm dấu hòa bình"),
+  shot("Q24_4976", 1200, 1800, "Chỉ về phía trước"),
+  shot("Q24_5187", 1200, 1800, "Chỉnh lại nơ"),
+  shot("Q24_5209", 1200, 1800, "Nâng tà váy"),
+  shot("Q24_5306", 1200, 1800, "Nâng ly trước rèm đỏ"),
+  shot("Q24_5327", 1200, 1800, "Giữa những mảnh kim tuyến"),
+  shot("Q24_5365", 1200, 1800, "Giơ hoa trước rèm đỏ"),
+  shot("Q24_5369", 1200, 1800, "Nhìn nhau"),
+  shot("Q24_5448", 1200, 1800, "Cầm tờ lời hứa"),
 ];
 
 export const albumSpreads: Photo[] = [
-  shot("25x35_09", 1800, 1259, "Trang album áo dài"),
-  shot("25x35_02", 1800, 1259, "Trang album bên xe cổ"),
-  shot("25x35_01", 1800, 1259, "Trang album ngoại cảnh"),
-  shot("25x35_03", 1800, 1259, "Trang album trước ngôi nhà"),
-  shot("25x35_07", 1800, 1259, "Trang album trong vườn"),
-  shot("25x35_08", 1800, 1259, "Trang album trên ban công"),
-  shot("25x35_10", 1800, 1259, "Trang album hoàng hôn"),
-  shot("25x35_06", 1800, 1259, "Trang album chân dung"),
-  shot("25x35_04", 1800, 1259, "Trang album trên nền sáng"),
-  shot("25x35_05", 1800, 1259, "Trang album những khoảnh khắc"),
+  shot("Q24_4914", 1200, 1800, "Trang đứng cạnh nhau"),
+  shot("Q24_5165", 1200, 1800, "Trang bó hoa đỏ"),
+  shot("Q24_5146", 1200, 1800, "Trang váy bồng"),
+  shot("Q24_4902", 1200, 1800, "Trang giơ hoa"),
+  shot("Q24_5365", 1200, 1800, "Trang trước rèm đỏ"),
+  shot("Q24_5448", 1200, 1800, "Trang lời hứa"),
 ];
 
 export function displayDate() {
@@ -289,7 +274,7 @@ export function weddingJsonLd() {
     ...(siteUrl
       ? {
           url: siteUrl,
-          image: `${siteUrl}/photos/13x185.webp`,
+          image: `${siteUrl}/photos/Q24_4914.webp`,
         }
       : {}),
     organizer: [

@@ -69,7 +69,7 @@ export function Photobook() {
               width={photo.width}
               height={photo.height}
               sizes="(max-width: 640px) 86vw, 640px"
-              className="h-auto w-full bg-white"
+              className="aspect-[3/4] w-full object-cover object-[center_16%] bg-white"
             />
             <span className="mt-3 block text-[11px] tracking-[0.22em] text-white/50">
               {String(photoIndex + 1).padStart(2, "0")} / {String(albumSpreads.length).padStart(2, "0")}
