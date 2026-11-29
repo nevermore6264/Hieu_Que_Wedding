@@ -9,7 +9,7 @@ export function Invitation() {
         <span aria-hidden />
         <span aria-hidden />
         <span aria-hidden />
-        <div className="border border-gold/30 px-6 py-14 text-center md:px-16 md:py-16">
+        <div className="letter-panel motion-item border border-gold/30 px-6 py-14 text-center md:px-16 md:py-16">
           <p className="seal-chop" aria-hidden>
             囍
           </p>

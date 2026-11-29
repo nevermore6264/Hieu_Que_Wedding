@@ -123,8 +123,8 @@ export function Rsvp() {
   return (
     <section id="tham-du" className="paper-ground pb-16">
       <Ribbon>Tham dự</Ribbon>
-      <div className="mx-auto grid max-w-[1180px] gap-5 px-4 pt-8 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-        <aside className="relative overflow-hidden bg-night px-7 py-10 text-ivory md:px-10">
+      <div className="stagger mx-auto grid max-w-[1180px] gap-5 px-4 pt-8 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+        <aside className="motion-item relative overflow-hidden bg-night px-7 py-10 text-ivory md:px-10">
           <div className="pointer-events-none absolute inset-3 border border-white/10" aria-hidden />
           <p className="pointer-events-none absolute -top-8 right-1 font-serif text-[9rem] leading-none text-white/[0.07]" aria-hidden>
             囍
@@ -176,7 +176,7 @@ export function Rsvp() {
           </div>
         </aside>
 
-        <form onSubmit={onSubmit} className="border border-gold/40 bg-paper p-2" noValidate>
+        <form onSubmit={onSubmit} className="motion-item border border-gold/40 bg-paper p-2" noValidate>
           <div className="border border-gold/20 px-5 py-7 md:px-7">
             <label className="block text-[11px] tracking-[0.28em] text-gold uppercase" htmlFor="rsvp-name">
               Họ và tên

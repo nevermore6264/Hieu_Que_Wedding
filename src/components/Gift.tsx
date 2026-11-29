@@ -111,7 +111,7 @@ export function Gift() {
   return (
     <section id="mung-cuoi" className="paper-ground pb-16">
       <Ribbon>Mừng cưới</Ribbon>
-      <div className="mx-auto max-w-3xl px-5 pb-4 text-center">
+      <div className="motion-item mx-auto max-w-3xl px-5 pb-4 text-center">
         <button type="button" className="gift-open" aria-label="Mở hộp mừng cưới" aria-haspopup="dialog" aria-expanded={open} onClick={openBox}>
           <GiftBox opening={opening} />
           <span className="gift-hint">Nhấn để mở</span>

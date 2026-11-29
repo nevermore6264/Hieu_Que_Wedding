@@ -41,6 +41,7 @@ export function SiteMotion() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       nodes.forEach((node) => node.classList.add("is-seen"));
+      document.querySelectorAll(".motion-item").forEach((node) => node.classList.add("is-in"));
       return;
     }
     const observer = new IntersectionObserver(
@@ -54,7 +55,23 @@ export function SiteMotion() {
       { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
     nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+
+    const pieces = document.querySelectorAll<HTMLElement>(".motion-item");
+    const pieceObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          pieceObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.01 },
+    );
+    pieces.forEach((node) => pieceObserver.observe(node));
+    return () => {
+      observer.disconnect();
+      pieceObserver.disconnect();
+    };
   }, []);
 
   return <div ref={bar} className="scroll-progress" aria-hidden />;

@@ -34,11 +34,11 @@ export function Footer() {
             {wedding.bride.name}
           </p>
 
-          <div className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
+          <div className="stagger mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
             {wedding.events.map((item) => {
               const parts = item.time.match(/^(.*?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)/i);
               return (
-                <div key={item.id} className="border border-white/15 px-5 py-5">
+                <div key={item.id} className="motion-item border border-white/15 px-5 py-5">
                   <p className="text-[11px] tracking-[0.28em] text-gold-2 uppercase">{item.eyebrow}</p>
                   <p className="mt-2 font-serif text-2xl">{item.title}</p>
                   {parts ? <p className="mt-3 font-serif text-5xl leading-none">{parts[2]}</p> : null}

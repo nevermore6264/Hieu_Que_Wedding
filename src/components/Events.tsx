@@ -8,7 +8,7 @@ function Calendar({ event, featured }: { event: Ceremony; featured?: boolean }) 
   const match = event.time.match(/^(.+?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)\s*$/i);
 
   return (
-    <article className="text-center">
+    <article className="event-card motion-item text-center">
       <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{event.title}</p>
       {match ? (
         <>
@@ -42,7 +42,7 @@ export function Events() {
       <div className="mx-auto max-w-5xl px-5 pt-10">
         {wedding.weddingPlace.trim() ? <p className="text-center text-sm">{wedding.weddingPlace.trim()}</p> : null}
 
-        <div className="mt-10 grid gap-12 md:grid-cols-3 md:items-start">
+        <div className="stagger mt-10 grid gap-12 md:grid-cols-3 md:items-start">
           {others.map((event) => (
             <Calendar key={event.id} event={event} />
           ))}

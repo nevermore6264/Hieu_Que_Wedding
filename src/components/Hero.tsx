@@ -27,11 +27,11 @@ export function Hero() {
           height={couplePhoto.height}
           priority
           sizes="(max-width: 768px) 90vw, 640px"
-          className="h-full w-full object-cover object-[center_18%]"
+          className="hero-photo h-full w-full object-cover object-[center_18%]"
         />
       </div>
       <div className="relative z-10 flex flex-col items-center justify-center text-center">
-        <span aria-hidden className="pointer-events-none absolute font-serif text-[clamp(10rem,22vw,18rem)] leading-none text-cinnabar/15">
+        <span aria-hidden className="hero-mark pointer-events-none absolute font-serif text-[clamp(10rem,22vw,18rem)] leading-none text-cinnabar/15">
           囍
         </span>
         <div className="relative w-full max-w-xl">
