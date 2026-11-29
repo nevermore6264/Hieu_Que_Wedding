@@ -249,26 +249,31 @@ function MusicNote() {
   return (
     <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
       <path
-        d="M11.2 23.6V8.4L24.6 6v12.4"
+        d="M13.2 24.2V8.6l11.6-2.2v11.6"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <ellipse cx="8.4" cy="23.6" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-18 8.4 23.6)" />
-      <ellipse cx="21.8" cy="21.2" rx="3.5" ry="2.7" fill="currentColor" transform="rotate(-18 21.8 21.2)" />
+      <ellipse cx="10.2" cy="24.2" rx="3.3" ry="2.35" fill="currentColor" transform="rotate(-20 10.2 24.2)" />
+      <ellipse cx="21.8" cy="20.6" rx="3.3" ry="2.35" fill="currentColor" transform="rotate(-20 21.8 20.6)" />
     </svg>
   );
 }
 
 function MusicStaff() {
   return (
-    <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M6.5 8.2h19M6.5 12.4h19M6.5 16.6h19M6.5 20.8h19M6.5 25h19" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
-      <path d="M6.5 7.2v18.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <ellipse cx="16.2" cy="18.7" rx="2.8" ry="2" fill="currentColor" transform="rotate(-22 16.2 18.7)" />
-      <path d="M18.5 18.2V10.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <svg className="music-mark music-staff" viewBox="0 0 32 32" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round">
+        <path d="M5.5 12.2h21M5.5 15.35h21M5.5 18.5h21M5.5 21.65h21M5.5 24.8h21" strokeWidth="1.15" />
+        <path d="M5.5 12.2v12.6" strokeWidth="1.25" />
+      </g>
+      <g className="music-staff-note">
+        <ellipse cx="18.6" cy="20.05" rx="2.7" ry="1.9" fill="currentColor" transform="rotate(-18 18.6 20.05)" />
+        <path d="M20.8 19.4V11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M20.8 11c2.4.55 4.4 2 4.2 3.7-1.5-.9-2.9-1.2-4.2-.7" fill="currentColor" />
+      </g>
     </svg>
   );
 }

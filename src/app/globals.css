@@ -620,25 +620,42 @@ a[href^="#"]:hover {
 .music-orb {
   position: relative;
   display: grid;
-  width: 70px;
-  height: 70px;
+  width: 64px;
+  height: 64px;
   place-items: center;
   border-radius: 999px;
-  border: 1px solid rgba(143, 112, 68, 0.6);
+  border: 1px solid #b08950;
   background: rgba(250, 247, 242, 0.96);
-  color: #8f7044;
-  box-shadow: 0 12px 28px -16px rgba(40, 24, 8, 0.85);
+  color: #8e2f2b;
+  box-shadow:
+    inset 0 0 0 3px #faf7f2,
+    inset 0 0 0 4px rgba(142, 47, 43, 0.35),
+    0 12px 28px -16px rgba(40, 24, 8, 0.85);
   animation: music-breathe 2.2s ease-in-out infinite;
 }
 
 .music-mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
+}
+
+.music-staff,
+.music-staff-note {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.music-staff {
+  animation: music-hop 1.35s cubic-bezier(0.34, 1.15, 0.64, 1) infinite;
+}
+
+.music-staff-note {
+  animation: music-note-hop 1.35s cubic-bezier(0.34, 1.35, 0.64, 1) infinite;
 }
 
 .music-orb.is-on {
   animation: none;
-  color: #1c1712;
+  color: #8e2f2b;
 }
 
 .music-ripple {
@@ -811,6 +828,37 @@ a[href^="#"]:hover {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes music-hop {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0);
+  }
+  16% {
+    transform: translateY(-7px) rotate(-7deg);
+  }
+  32% {
+    transform: translateY(0) rotate(0deg);
+  }
+  44% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+
+@keyframes music-note-hop {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(-5px) rotate(-10deg);
+  }
+  32% {
+    transform: translateY(0);
   }
 }
 
@@ -1735,6 +1783,8 @@ html:has(.cover) body {
   .scroll-cue span,
   .count-pop,
   .music-orb,
+  .music-staff,
+  .music-staff-note,
   .music-ripple,
   .menu-panel,
   .menu-link,
