@@ -73,17 +73,17 @@ export function Hero() {
           ) : null}
           {asking ? (
             <p className="hero-in mt-4 text-sm tracking-wide text-ink" style={{ animationDelay: "1.28s" }}>
-              {asking.hour} · {asking.title} · {asking.venue}
+              {`Lễ ăn hỏi lúc ${asking.hour} sáng, tại ${asking.venue.toLowerCase()}.`}
             </p>
           ) : null}
           {weddingDay?.hour ? (
             <p className="hero-in mt-1 text-sm tracking-wide text-ink" style={{ animationDelay: "1.4s" }}>
-              {weddingDay.hour} · {weddingDay.title} · {weddingDay.venue}
+              {`Lễ cưới lúc ${weddingDay.hour}, tại ${weddingDay.venue.toLowerCase()}.`}
             </p>
           ) : null}
           {meal ? (
             <p className="hero-in mt-3 text-sm text-muted" style={{ animationDelay: "1.52s" }}>
-              {`${meal.hour} ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} là ${meal.title.toLowerCase()}.`}
+              {`${meal.hour} ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
             </p>
           ) : null}
         </div>

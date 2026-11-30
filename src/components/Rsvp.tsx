@@ -81,7 +81,7 @@ export function Rsvp() {
     event.preventDefault();
     const trimmed = name.trim();
     if (trimmed.length < 2) {
-      setError("Quý khách cho biết họ tên để hai gia đình còn ghi nhận.");
+      setError("Xin quý khách cho biết họ tên, để hai gia đình ghi nhận.");
       return;
     }
     const entry: Entry = {
@@ -132,14 +132,14 @@ export function Rsvp() {
           <div className="relative">
             <p className="text-[11px] tracking-[0.38em] text-gold-2 uppercase">Lời hồi đáp</p>
             <h2 className="mt-3 font-serif text-4xl leading-[1.05] font-medium md:text-5xl">
-              Cho chúng tôi biết quý khách sẽ đến
+              Mong quý khách cho biết có đến được không
             </h2>
             <p className="mt-4 font-serif text-3xl">
               {wedding.groom.shortName} <span className="text-gold-2 italic">&</span> {wedding.bride.shortName}
             </p>
             <Ornament className="mt-6" align="start" />
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
-              Lời xác nhận được lưu trên trình duyệt này. Hãy sao chép và gửi qua Zalo để hai gia đình nhận được.
+              Lời xác nhận được lưu trên máy này. Quý khách sao chép và gửi qua Zalo để hai gia đình nhận được.
             </p>
             {(groomZalo || brideZalo) && (
               <div className="mt-5 flex flex-wrap gap-4">
@@ -196,7 +196,7 @@ export function Rsvp() {
             />
 
             <fieldset className="mt-8">
-              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Quý khách</legend>
+              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Tham dự</legend>
               <div className="mt-3 grid gap-2">
                 {(
                   [
@@ -257,7 +257,7 @@ export function Rsvp() {
             ) : null}
 
             <fieldset className="mt-8">
-              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Buổi quý khách dự kiến đến</legend>
+              <legend className="text-[11px] tracking-[0.28em] text-gold uppercase">Buổi quý khách đến</legend>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {wedding.events.map((item) => {
                   const selected = events.includes(item.id);

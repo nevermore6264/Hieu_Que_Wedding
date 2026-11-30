@@ -118,16 +118,17 @@ export function InvitationCover() {
           ) : null}
           {welcome ? (
             <p className="mt-3 text-xs tracking-wide text-white/70">
-              {`${welcome.hour}, ${welcome.title.toLowerCase()} tại ${welcome.venue.toLowerCase()}${
-                weddingDay?.hour
-                  ? ` · ${weddingDay.hour}, ${weddingDay.title.toLowerCase()} tại ${weddingDay.venue.toLowerCase()}`
-                  : ""
-              }`}
+              {`Lễ ăn hỏi lúc ${welcome.hour} sáng, tại ${welcome.venue.toLowerCase()}.`}
+            </p>
+          ) : null}
+          {weddingDay?.hour ? (
+            <p className="mt-1 text-xs tracking-wide text-white/70">
+              {`Lễ cưới lúc ${weddingDay.hour}, tại ${weddingDay.venue.toLowerCase()}.`}
             </p>
           ) : null}
           {meal ? (
             <p className="mt-1 text-xs text-white/45">
-              {`${meal.hour} ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")} là ${meal.title.toLowerCase()}.`}
+              {`${meal.hour} ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
             </p>
           ) : null}
           <p className="mt-5 text-[11px] uppercase tracking-[0.42em] text-gold-2">Thân mời</p>

@@ -77,7 +77,7 @@ export const wedding = {
   /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
   dateISO: "2026-12-26T14:00:00+07:00",
   dateLabel: "Thứ Bảy, 26 tháng 12, 2026",
-  lunarLabel: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
+  lunarLabel: "Âm lịch ngày 18 tháng 11 năm Bính Ngọ",
   /** Nơi tổ chức lễ, ví dụ: "Đà Nẵng". Bộ ảnh chụp tại Đà Nẵng, không suy ra địa điểm cưới. */
   weddingPlace: "",
   /** Khi đã có tên miền, ví dụ "https://hieuque.example.com". */
@@ -143,7 +143,7 @@ export const wedding = {
       hour: "Chiều",
       venue: "",
       address: "",
-      note: "Nhằm ngày 17 tháng 11 năm Bính Ngọ",
+      note: "Âm lịch ngày 17 tháng 11 năm Bính Ngọ",
     },
     {
       id: "an-hoi",
@@ -153,7 +153,7 @@ export const wedding = {
       hour: "7:00",
       venue: "Nhà gái",
       address: "Thôn Khe Đảng, Xã Yên Sơn, tỉnh Tuyên Quang",
-      note: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
+      note: "Âm lịch ngày 18 tháng 11 năm Bính Ngọ",
     },
     {
       id: "le-cuoi",
@@ -163,7 +163,7 @@ export const wedding = {
       hour: "14:00",
       venue: "Nhà trai",
       address: "TDP Yên Đô, Phường Duy Tân, tỉnh Ninh Bình",
-      note: "Nhằm ngày 18 tháng 11 năm Bính Ngọ",
+      note: "Âm lịch ngày 18 tháng 11 năm Bính Ngọ",
     },
   ] satisfies Ceremony[],
   /**
@@ -227,18 +227,18 @@ export const moments = [
 
 export const gallery: Photo[] = [
   shot("Q24_4914", 1200, 1800, "Đứng cạnh nhau trên nền trắng"),
-  shot("Q24_5165", 1200, 1800, "Giơ bó hoa đỏ"),
+  shot("Q24_5165", 1200, 1800, "Bó hoa đỏ"),
   shot("Q24_5146", 1200, 1800, "Váy bồng và hoa đỏ"),
-  shot("Q24_4902", 1200, 1800, "Giơ hoa cao"),
-  shot("Q24_4963", 1200, 1800, "Cùng làm dấu hòa bình"),
-  shot("Q24_4976", 1200, 1800, "Chỉ về phía trước"),
-  shot("Q24_5187", 1200, 1800, "Chỉnh lại nơ"),
-  shot("Q24_5209", 1200, 1800, "Nâng tà váy"),
-  shot("Q24_5306", 1200, 1800, "Nâng ly trước rèm đỏ"),
+  shot("Q24_4902", 1200, 1800, "Hoa giơ cao"),
+  shot("Q24_4963", 1200, 1800, "Dấu hòa bình"),
+  shot("Q24_4976", 1200, 1800, "Cùng chỉ về phía trước"),
+  shot("Q24_5187", 1200, 1800, "Chiếc nơ"),
+  shot("Q24_5209", 1200, 1800, "Tà váy"),
+  shot("Q24_5306", 1200, 1800, "Ly rượu trước rèm đỏ"),
   shot("Q24_5327", 1200, 1800, "Giữa những mảnh kim tuyến"),
-  shot("Q24_5365", 1200, 1800, "Giơ hoa trước rèm đỏ"),
+  shot("Q24_5365", 1200, 1800, "Hoa trước rèm đỏ"),
   shot("Q24_5369", 1200, 1800, "Nhìn nhau"),
-  shot("Q24_5448", 1200, 1800, "Cầm tờ lời hứa"),
+  shot("Q24_5448", 1200, 1800, "Tờ lời hứa"),
 ];
 
 export function displayDate() {
@@ -292,7 +292,7 @@ export function weddingJsonLd() {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `Lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}`,
-    description: `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. Chiều 25 tháng 12 năm 2026 là bữa ăn. Lễ ăn hỏi lúc 7:00 ngày 26 tháng 12 năm 2026 tại nhà gái. Lễ cưới lúc 14:00 cùng ngày tại nhà trai.`,
+    description: `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. Chiều ngày 25 tháng 12 năm 2026, mời quý khách dự bữa cơm thân mật cùng gia đình. Lễ ăn hỏi lúc 7:00 sáng ngày 26 tháng 12 năm 2026 tại nhà gái. Lễ cưới lúc 14:00 cùng ngày tại nhà trai.`,
     startDate: wedding.dateISO,
     endDate: "2026-12-26T23:59:59+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
