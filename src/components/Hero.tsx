@@ -83,7 +83,7 @@ export function Hero() {
           ) : null}
           {meal ? (
             <p className="hero-in mt-3 text-sm text-muted" style={{ animationDelay: "1.52s" }}>
-              {`${meal.hour} ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
+              {`${meal.hour} chiều ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
             </p>
           ) : null}
         </div>

@@ -62,7 +62,7 @@ function zulu(year: number, month: number, day: number, hour: number, minute: nu
   return `${y}${mo}${d}T${h}${min}00Z`;
 }
 
-/** Bữa ăn chưa có giờ thì để cả ngày. Buổi đã chốt giờ thì ghi đúng giờ bắt đầu. */
+/** Chưa có giờ thì để cả ngày. Buổi đã chốt giờ thì ghi đúng giờ bắt đầu. */
 export function weddingCalendar() {
   const lines = wedding.events.flatMap((event) => {
     const date = ceremonyDate(event.time);

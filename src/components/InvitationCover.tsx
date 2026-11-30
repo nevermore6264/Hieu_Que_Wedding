@@ -128,7 +128,7 @@ export function InvitationCover() {
           ) : null}
           {meal ? (
             <p className="mt-1 text-xs text-white/45">
-              {`${meal.hour} ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
+              {`${meal.hour} chiều ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
             </p>
           ) : null}
           <p className="mt-5 text-[11px] uppercase tracking-[0.42em] text-gold-2">Thân mời</p>
