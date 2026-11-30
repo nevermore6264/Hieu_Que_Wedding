@@ -1063,6 +1063,13 @@ html:has(.cover) body {
   place-items: center;
   overflow: hidden;
   padding: 1.25rem;
+  background: transparent;
+}
+
+.cover-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background-color: #0c0a08;
   background-image:
     radial-gradient(ellipse at center, rgba(42, 36, 28, 0.92) 0%, rgba(20, 17, 14, 0.88) 52%, rgba(12, 10, 8, 0.94) 100%),
@@ -1070,8 +1077,11 @@ html:has(.cover) body {
 }
 
 .cover.is-opening {
-  animation: veil-away 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   pointer-events: none;
+}
+
+.cover.is-opening .cover-veil {
+  animation: veil-away 3.2s linear forwards;
 }
 
 .cover.is-opening .cover-mark,
@@ -1114,28 +1124,58 @@ html:has(.cover) body {
   position: absolute;
   top: 0;
   bottom: 0;
-  z-index: 6;
-  width: calc(50% + 1px);
+  z-index: 8;
+  width: calc(50% + 2px);
   opacity: 0;
   pointer-events: none;
-  border: 1px solid rgba(198, 170, 116, 0.45);
   backface-visibility: hidden;
+}
+
+.cover-wing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.34) 0 16px,
+    rgba(62, 52, 42, 0.2) 16px 34px,
+    rgba(246, 232, 205, 0.14) 34px 38px,
+    transparent 38px 72px
+  );
+}
+
+.cover-wing::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: linear-gradient(180deg, #f3e6c4, #c6aa74 46%, #8e2f2b);
+  box-shadow: 0 0 18px rgba(198, 170, 116, 0.45);
 }
 
 .cover-wing.is-left {
   left: 0;
   --swing: -1;
   transform-origin: left center;
-  border-radius: 1.4rem 0 0 1.4rem;
-  background: linear-gradient(90deg, #2a241e 0%, #3c332b 86%, #c6aa74 100%);
+  background: linear-gradient(90deg, #100e0c 0%, #241f1a 62%, #3a3128 100%);
+  box-shadow: inset -36px 0 50px rgba(0, 0, 0, 0.35);
+}
+
+.cover-wing.is-left::after {
+  right: 0;
 }
 
 .cover-wing.is-right {
   right: 0;
   --swing: 1;
   transform-origin: right center;
-  border-radius: 0 1.4rem 1.4rem 0;
-  background: linear-gradient(270deg, #2a241e 0%, #3c332b 86%, #c6aa74 100%);
+  background: linear-gradient(270deg, #100e0c 0%, #241f1a 62%, #3a3128 100%);
+  box-shadow: inset 36px 0 50px rgba(0, 0, 0, 0.35);
+}
+
+.cover-wing.is-right::after {
+  left: 0;
 }
 
 .cover.is-opening .cover-card {
@@ -1147,7 +1187,7 @@ html:has(.cover) body {
 }
 
 .cover.is-opening .cover-wing {
-  animation: card-wing-left 0.95s cubic-bezier(0.62, 0.02, 0.18, 1) forwards;
+  animation: card-wing-left 3.2s linear forwards;
 }
 
 .cover-watermark-float {
@@ -1407,23 +1447,23 @@ html:has(.cover) body {
 @keyframes card-wing-left {
   0% {
     opacity: 1;
-    transform: rotateY(0deg);
+    transform: translate3d(0, 0, 0);
   }
 
-  72% {
+  16% {
     opacity: 1;
-    transform: rotateY(calc(var(--swing) * 64deg));
+    transform: translate3d(calc(var(--swing) * 6%), 0, 0);
   }
 
   100% {
-    opacity: 0;
-    transform: rotateY(calc(var(--swing) * 78deg));
+    opacity: 1;
+    transform: translate3d(calc(var(--swing) * 108%), 0, 0);
   }
 }
 
 @keyframes veil-away {
   0%,
-  46% {
+  24% {
     opacity: 1;
   }
 
@@ -2454,6 +2494,7 @@ html:has(.cover) body {
   .cover-watermark-float,
   .cover-card,
   .cover-face,
+  .cover-veil,
   .cover-wing,
   .cover-seal,
   .cover-open,

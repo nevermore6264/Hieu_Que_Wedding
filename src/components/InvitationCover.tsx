@@ -41,7 +41,7 @@ export function InvitationCover() {
 
   useEffect(() => {
     if (!opening) return;
-    const timer = window.setTimeout(() => setOpened(true), 1250);
+    const timer = window.setTimeout(() => setOpened(true), 3400);
     return () => window.clearTimeout(timer);
   }, [opening]);
 
@@ -89,9 +89,11 @@ export function InvitationCover() {
         </span>
       ))}
 
+      <div className="cover-veil" aria-hidden />
+      <div className="cover-wing is-left" aria-hidden />
+      <div className="cover-wing is-right" aria-hidden />
+
       <div className="cover-card">
-        <div className="cover-wing is-left" aria-hidden />
-        <div className="cover-wing is-right" aria-hidden />
         <div className="cover-face">
         <span className="cover-watermark-float is-left" aria-hidden>
           <span className="cover-watermark">囍</span>
