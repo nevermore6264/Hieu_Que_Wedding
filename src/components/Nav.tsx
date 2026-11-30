@@ -49,7 +49,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 w-full text-ink ${
+      className={`site-nav fixed inset-x-0 top-0 z-40 w-full text-ink ${
         open ? "h-svh bg-[#f6f1e8]" : scrolled ? "bg-[#f6f1e8]/95 shadow-[0_1px_0_rgba(28,23,18,0.06)] backdrop-blur-md" : ""
       }`}
     >

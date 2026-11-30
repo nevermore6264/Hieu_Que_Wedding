@@ -41,7 +41,7 @@ export function InvitationCover() {
 
   useEffect(() => {
     if (!opening) return;
-    const timer = window.setTimeout(() => setOpened(true), 1000);
+    const timer = window.setTimeout(() => setOpened(true), 1100);
     return () => window.clearTimeout(timer);
   }, [opening]);
 
@@ -64,7 +64,7 @@ export function InvitationCover() {
       aria-modal="true"
       aria-label="Thiệp mời"
       onAnimationEnd={(event) => {
-        if (event.animationName === "cover-away") setOpened(true);
+        if (event.animationName === "veil-away") setOpened(true);
       }}
     >
       {marks.map((mark) => (

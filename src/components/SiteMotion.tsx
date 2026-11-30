@@ -9,10 +9,32 @@ export function SiteMotion() {
     const node = bar.current;
     if (!node) return;
     let frame = 0;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const paint = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
       node.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+      const hero = document.getElementById("dau-trang");
+      if (hero) {
+        if (reduce) {
+          hero.style.setProperty("--hero", "0");
+        } else {
+          const rect = hero.getBoundingClientRect();
+          const passed = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.72)));
+          hero.style.setProperty("--hero", passed.toFixed(3));
+        }
+      }
+      const spine = document.querySelector<HTMLElement>(".spine");
+      if (spine) {
+        if (reduce) {
+          spine.style.setProperty("--line", "1");
+        } else {
+          const rect = spine.getBoundingClientRect();
+          const passed = window.innerHeight * 0.7 - rect.top;
+          const line = rect.height > 0 ? Math.min(1, Math.max(0, passed / rect.height)) : 0;
+          spine.style.setProperty("--line", line.toFixed(3));
+        }
+      }
     };
     const markScroll = () => {
       document.documentElement.classList.toggle("is-scrolled", window.scrollY > 28);
@@ -33,6 +55,18 @@ export function SiteMotion() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       document.documentElement.classList.remove("is-scrolled");
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const open = () => root.classList.add("is-opened");
+    if (reduce || !document.querySelector(".cover")) open();
+    window.addEventListener("hieu-que-open", open);
+    return () => {
+      window.removeEventListener("hieu-que-open", open);
+      root.classList.remove("is-opened");
     };
   }, []);
 

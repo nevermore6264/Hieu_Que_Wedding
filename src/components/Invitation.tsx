@@ -3,7 +3,7 @@ import { Ornament } from "@/components/Ornament";
 
 export function Invitation() {
   return (
-    <section id="loi-moi" className="paper-ground px-5 pt-4 pb-16">
+    <section id="loi-moi" className="letter-ground px-5 py-16 md:py-24">
       <div className="scroll-frame mx-auto max-w-3xl border border-gold/45 p-1.5">
         <span aria-hidden />
         <span aria-hidden />

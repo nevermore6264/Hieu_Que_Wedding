@@ -14,7 +14,7 @@ export function QuoteBand() {
       <div className="relative flex h-full min-h-[520px] items-end px-6 pb-16">
         <Reveal variant="zoom" className="mx-auto w-full">
         <blockquote className="mx-auto text-center">
-          <p className="font-serif text-[clamp(2rem,5vw,4rem)] leading-snug italic text-balance">
+          <p className="quote-line font-serif text-[clamp(2rem,5vw,4rem)] leading-snug italic text-balance">
             Chọn nhau, giữa những điều giản dị.
           </p>
           <footer className="mt-5 text-[11px] uppercase tracking-[0.35em] text-white/75">
