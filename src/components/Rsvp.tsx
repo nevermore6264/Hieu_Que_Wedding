@@ -49,6 +49,7 @@ export function Rsvp() {
   const [error, setError] = useState("");
   const [latest, setLatest] = useState<Entry | null>(null);
   const [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     setEntries(readEntries());
@@ -77,21 +78,24 @@ export function Rsvp() {
       .join("\n");
   };
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const trimmed = name.trim();
     if (trimmed.length < 2) {
       setError("Xin quý khách cho biết họ tên, để hai gia đình ghi nhận.");
       return;
     }
-    const entry: Entry = {
-      id: `${Date.now()}`,
+    const payload = {
       name: trimmed,
       phone: phone.trim(),
       attendance,
       guests: attendance === "yes" ? guests : 0,
       events,
       message: message.trim(),
+    };
+    const entry: Entry = {
+      id: `${Date.now()}`,
+      ...payload,
       createdAt: new Date().toISOString(),
     };
     const next = [entry, ...entries].slice(0, 30);
@@ -99,13 +103,25 @@ export function Rsvp() {
     setEntries(next);
     setLatest(entry);
     setCopied(false);
-    setError("");
     setName("");
     setPhone("");
     setMessage("");
     setEvents([]);
     setGuests(1);
     setAttendance("yes");
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("save");
+      setSaved(true);
+      setError("");
+    } catch {
+      setSaved(false);
+      setError("Chưa gửi được về hai gia đình. Quý khách sao chép và gửi qua Zalo giúp.");
+    }
   };
 
   const copyLatest = async () => {
@@ -139,7 +155,7 @@ export function Rsvp() {
             </p>
             <Ornament className="mt-6" align="start" />
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
-              Lời xác nhận được lưu trên máy này. Quý khách sao chép và gửi qua Zalo để hai gia đình nhận được.
+              Lời xác nhận được gửi về cho hai gia đình. Quý khách có thể sao chép và gửi thêm qua Zalo.
             </p>
             {(groomZalo || brideZalo) && (
               <div className="mt-5 flex flex-wrap gap-4">
@@ -307,6 +323,7 @@ export function Rsvp() {
             {latest ? (
               <div className="mt-6 border border-gold/35 bg-[#f8f1e4] px-4 py-4 text-sm leading-7">
                 <p className="font-serif text-2xl">Cảm ơn {latest.name}.</p>
+                {saved ? <p className="mt-1 text-muted">Hai gia đình đã nhận được lời xác nhận.</p> : null}
                 <p className="mt-1 text-muted">
                   {attendanceLabel[latest.attendance]}
                   {latest.attendance === "yes" ? ` · ${latest.guests} người` : ""}
