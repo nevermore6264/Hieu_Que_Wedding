@@ -825,8 +825,8 @@ a[href^="#"]:hover {
 }
 
 .music-mark {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
 }
 
 .music-staff,
@@ -835,12 +835,8 @@ a[href^="#"]:hover {
   transform-origin: center bottom;
 }
 
-.music-staff {
-  animation: music-hop 1.35s cubic-bezier(0.34, 1.15, 0.64, 1) infinite;
-}
-
 .music-staff-note {
-  animation: music-note-hop 1.35s cubic-bezier(0.34, 1.35, 0.64, 1) infinite;
+  animation: music-note-hop 1.6s ease-in-out infinite;
 }
 
 .music-orb.is-on {
@@ -1023,34 +1019,13 @@ a[href^="#"]:hover {
   }
 }
 
-@keyframes music-hop {
-  0%,
-  58%,
-  100% {
-    transform: translateY(0);
-  }
-  16% {
-    transform: translateY(-7px) rotate(-7deg);
-  }
-  32% {
-    transform: translateY(0) rotate(0deg);
-  }
-  44% {
-    transform: translateY(-3px) rotate(4deg);
-  }
-}
-
 @keyframes music-note-hop {
   0%,
-  58%,
   100% {
     transform: translateY(0);
   }
-  14% {
-    transform: translateY(-5px) rotate(-10deg);
-  }
-  32% {
-    transform: translateY(0);
+  50% {
+    transform: translateY(-2.5px);
   }
 }
 
@@ -1095,7 +1070,7 @@ html:has(.cover) body {
 }
 
 .cover.is-opening {
-  animation: veil-away 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: veil-away 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   pointer-events: none;
 }
 
@@ -1121,17 +1096,58 @@ html:has(.cover) body {
   position: relative;
   z-index: 2;
   width: min(92vw, 440px);
+  perspective: 1400px;
+  animation: cover-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, cover-float 6s ease-in-out 0.9s infinite;
+}
+
+.cover-face {
+  position: relative;
   overflow: hidden;
   border: 1px solid rgba(198, 170, 116, 0.35);
   border-radius: 1.4rem;
   background: linear-gradient(180deg, rgba(48, 40, 32, 0.96), rgba(24, 20, 16, 0.98));
   padding: 1.8rem 1.7rem 1.5rem;
   box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.75);
-  animation: cover-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, cover-float 6s ease-in-out 0.9s infinite;
+}
+
+.cover-wing {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  width: calc(50% + 1px);
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(198, 170, 116, 0.45);
+  backface-visibility: hidden;
+}
+
+.cover-wing.is-left {
+  left: 0;
+  --swing: -1;
+  transform-origin: left center;
+  border-radius: 1.4rem 0 0 1.4rem;
+  background: linear-gradient(90deg, #2a241e 0%, #3c332b 86%, #c6aa74 100%);
+}
+
+.cover-wing.is-right {
+  right: 0;
+  --swing: 1;
+  transform-origin: right center;
+  border-radius: 0 1.4rem 1.4rem 0;
+  background: linear-gradient(270deg, #2a241e 0%, #3c332b 86%, #c6aa74 100%);
 }
 
 .cover.is-opening .cover-card {
-  animation: card-open 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: none;
+}
+
+.cover.is-opening .cover-face {
+  animation: cover-away 0.28s ease forwards;
+}
+
+.cover.is-opening .cover-wing {
+  animation: card-wing-left 0.95s cubic-bezier(0.62, 0.02, 0.18, 1) forwards;
 }
 
 .cover-watermark-float {
@@ -1253,21 +1269,24 @@ html:has(.cover) body {
   animation: mark-drift 16s ease-in-out infinite;
 }
 
-.letter-ground {
-  background-color: #14110e;
-  background-image:
-    radial-gradient(ellipse at 50% 42%, rgba(198, 170, 116, 0.16), transparent 58%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Crect x='6' y='6' width='72' height='72' fill='none' stroke='%23c6aa74' stroke-opacity='0.14' stroke-width='0.7'/%3E%3Cpath d='M42 6V20M42 64V78M6 42H20M64 42H78' stroke='%238e2f2b' stroke-opacity='0.35' stroke-width='0.6'/%3E%3C/svg%3E");
+.letter-sheet {
+  padding: 0.7rem;
+  background: #faf6ef;
+  box-shadow:
+    0 0 0 1px #b08950,
+    0 0 0 5px #f3ece2,
+    0 0 0 6px #8e2f2b,
+    0 26px 50px -30px rgba(40, 24, 8, 0.4);
 }
 
 .letter-panel {
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(143, 112, 68, 0.35);
   background:
-    linear-gradient(180deg, rgba(255, 252, 247, 0.65), transparent 22%),
-    #faf7f2;
+    linear-gradient(180deg, rgba(255, 252, 247, 0.7), transparent 18%),
+    #faf6ef;
   color: #1c1712;
-  box-shadow: 0 36px 70px -40px rgba(0, 0, 0, 0.8);
 }
 
 .letter-panel::after {
@@ -1279,11 +1298,11 @@ html:has(.cover) body {
   pointer-events: none;
 }
 
-.letter-panel.is-in::after {
+.letter-sheet.is-in .letter-panel::after {
   animation: album-sheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
-.letter-panel.is-in .seal-chop {
+.letter-sheet.is-in .seal-chop {
   animation: seal-stamp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -1385,26 +1404,26 @@ html:has(.cover) body {
   }
 }
 
-@keyframes card-open {
+@keyframes card-wing-left {
   0% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotateY(0deg);
   }
 
-  24% {
+  72% {
     opacity: 1;
-    transform: translateY(-16px) scale(1.04);
+    transform: rotateY(calc(var(--swing) * 64deg));
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-28px) scale(1.07);
+    transform: rotateY(calc(var(--swing) * 78deg));
   }
 }
 
 @keyframes veil-away {
   0%,
-  30% {
+  46% {
     opacity: 1;
   }
 
@@ -2186,57 +2205,6 @@ html:has(.cover) body {
   opacity: calc(1 - var(--hero) * 0.72);
 }
 
-.chapter-rail {
-  position: fixed;
-  top: 50%;
-  left: 1rem;
-  z-index: 35;
-  display: none;
-  translate: 0 -50%;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.chapter-rail a {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 1.35rem;
-  color: #8f7044;
-  background-image: none;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.chapter-index {
-  width: 1.4rem;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.45;
-}
-
-.chapter-label {
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  white-space: nowrap;
-  transition:
-    max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.35s ease;
-}
-
-.chapter-rail a.is-current .chapter-index,
-.chapter-rail a:hover .chapter-index {
-  opacity: 1;
-  color: #8e2f2b;
-}
-
-.chapter-rail a.is-current .chapter-label,
-.chapter-rail a:hover .chapter-label {
-  max-width: 9rem;
-  opacity: 1;
-}
-
 .story-track {
   display: flex;
   gap: 1.25rem;
@@ -2421,12 +2389,6 @@ html:has(.cover) body {
   }
 }
 
-@media (min-width: 1280px) {
-  .chapter-rail {
-    display: flex;
-  }
-}
-
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not(.is-opened) .hero-in,
   html:not(.is-opened) .hero-mark,
@@ -2465,7 +2427,7 @@ html:has(.cover) body {
   .hero-photo,
   .hero-mark,
   .quote-line,
-  .letter-panel.is-in .seal-chop,
+  .letter-sheet.is-in .seal-chop,
   .name-plaque.is-in .plaque-mark,
   .site-nav,
   .moon-gate.hero-in,
@@ -2491,6 +2453,8 @@ html:has(.cover) body {
   .cover-mark,
   .cover-watermark-float,
   .cover-card,
+  .cover-face,
+  .cover-wing,
   .cover-seal,
   .cover-open,
   .cover-open-ring,
@@ -2533,7 +2497,6 @@ html:has(.cover) body {
   .home-card,
   .name-plaque,
   .event-card,
-  .chapter-label,
   .story-dot {
     transition: none;
   }

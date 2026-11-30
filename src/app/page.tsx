@@ -1,4 +1,3 @@
-import { Chapters } from "@/components/Chapters";
 import { Couple } from "@/components/Couple";
 import { SiteMotion } from "@/components/SiteMotion";
 import { Events } from "@/components/Events";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <InvitationCover />
       <SiteMotion />
       <Nav />
-      <Chapters />
       <MusicToggle />
       <div className="invite">
         <main>

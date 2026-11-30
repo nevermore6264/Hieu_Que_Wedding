@@ -248,16 +248,15 @@ export function MusicToggle() {
 function MusicNote() {
   return (
     <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <ellipse cx="12.4" cy="22.4" rx="3.5" ry="2.35" fill="currentColor" transform="rotate(-26 12.4 22.4)" />
+      <path d="M15.2 21.2V8.4" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" />
       <path
-        d="M13.2 24.2V8.6l11.6-2.2v11.6"
+        d="M15.2 8.4c2.7.55 5.2 2.15 6.1 4.35"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.4"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-      <ellipse cx="10.2" cy="24.2" rx="3.3" ry="2.35" fill="currentColor" transform="rotate(-20 10.2 24.2)" />
-      <ellipse cx="21.8" cy="20.6" rx="3.3" ry="2.35" fill="currentColor" transform="rotate(-20 21.8 20.6)" />
     </svg>
   );
 }
@@ -266,13 +265,19 @@ function MusicStaff() {
   return (
     <svg className="music-mark music-staff" viewBox="0 0 32 32" aria-hidden="true">
       <g fill="none" stroke="currentColor" strokeLinecap="round">
-        <path d="M5.5 12.2h21M5.5 15.35h21M5.5 18.5h21M5.5 21.65h21M5.5 24.8h21" strokeWidth="1.15" />
-        <path d="M5.5 12.2v12.6" strokeWidth="1.25" />
+        <path d="M7 11.6h18M7 14.15h18M7 16.7h18M7 19.25h18M7 21.8h18" strokeWidth="0.7" />
+        <path d="M7 11.6v10.2" strokeWidth="0.95" />
       </g>
       <g className="music-staff-note">
-        <ellipse cx="18.6" cy="20.05" rx="2.7" ry="1.9" fill="currentColor" transform="rotate(-18 18.6 20.05)" />
-        <path d="M20.8 19.4V11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M20.8 11c2.4.55 4.4 2 4.2 3.7-1.5-.9-2.9-1.2-4.2-.7" fill="currentColor" />
+        <ellipse cx="17.8" cy="17.55" rx="2.35" ry="1.6" fill="currentColor" transform="rotate(-26 17.8 17.55)" />
+        <path d="M19.7 16.8V10.4" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+        <path
+          d="M19.7 10.4c1.7.35 3.2 1.35 3.8 2.7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
       </g>
     </svg>
   );
