@@ -10,16 +10,18 @@ export function Invitation() {
             囍
           </p>
           <p className="mt-6 text-[11px] tracking-[0.38em] text-gold uppercase">Trân trọng kính mời</p>
-          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-8">
-            Hai gia đình chúng tôi mong được đón quý khách đến dự lễ cưới của
+          <p className="mt-7 font-serif text-[clamp(2.5rem,5vw,3.4rem)] leading-none">
+            <span className="block">{wedding.groom.shortName}</span>
+            <span className="my-2 block text-[0.55em] text-gold italic">&</span>
+            <span className="block">{wedding.bride.shortName}</span>
           </p>
-          <p className="mt-8 font-serif text-[clamp(2.5rem,4vw,3.5rem)] leading-tight">{wedding.groom.name}</p>
-          {wedding.groom.parents ? <p className="mt-2 text-sm leading-6 text-muted">{wedding.groom.parents}</p> : null}
-          <p className="my-2 font-serif text-2xl text-gold italic">&</p>
-          <p className="font-serif text-[clamp(2.5rem,4vw,3.5rem)] leading-tight">{wedding.bride.name}</p>
-          {wedding.bride.parents ? <p className="mt-2 text-sm leading-6 text-muted">{wedding.bride.parents}</p> : null}
-          <Ornament className="mt-8" />
+          {wedding.groom.parents ? <p className="mt-3 text-sm leading-6 text-muted">{wedding.groom.parents}</p> : null}
+          {wedding.bride.parents ? <p className="mt-1 text-sm leading-6 text-muted">{wedding.bride.parents}</p> : null}
+          <Ornament className="mt-7" />
           <p className="mx-auto mt-6 max-w-xl text-[15px] leading-8">
+            Hai gia đình chúng tôi mong được đón quý khách đến dự lễ cưới.
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-8">
             Sự hiện diện của quý khách là niềm vui và là lời chúc phúc quý giá nhất mà chúng tôi mong được đón nhận.
           </p>
         </div>

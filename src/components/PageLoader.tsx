@@ -24,7 +24,7 @@ export function PageLoader() {
       <p className="page-loader-seal" aria-hidden>
         囍
       </p>
-      <p className="page-loader-names">Hiếu & Quế</p>
+      <p className="page-loader-names">Trung Hiếu & Nguyệt Quế</p>
     </div>
   );
 }

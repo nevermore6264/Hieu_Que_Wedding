@@ -24,15 +24,10 @@ export function Footer() {
       <Reveal variant="zoom">
         <div className="relative mx-auto max-w-4xl px-5 py-16 text-center md:px-10 md:py-20">
           <p className="text-[11px] tracking-[0.42em] text-gold-2 uppercase">Thiệp mời lễ cưới</p>
-          <p className="mt-4 font-serif text-6xl leading-none font-medium md:text-8xl">
+          <p className="mt-4 font-serif text-5xl leading-none font-medium md:text-7xl">
             {wedding.groom.shortName} <span className="text-gold-2 italic">&</span> {wedding.bride.shortName}
           </p>
           <Ornament className="mt-6" />
-          <p className="mt-5 font-serif text-2xl text-white/80">
-            {wedding.groom.name}
-            <span className="mx-2 text-gold-2">·</span>
-            {wedding.bride.name}
-          </p>
 
           <div className="stagger mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
             {wedding.events.map((item) => {

@@ -4,7 +4,6 @@ import { couplePhoto, wedding } from "@/lib/wedding";
 
 export function Hero() {
   const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
-  const asking = wedding.events.find((event) => event.id === "an-hoi");
   const meal = wedding.events.find((event) => event.id === "bua-an");
 
   return (
@@ -17,9 +16,7 @@ export function Hero() {
       <span className="hero-corner is-tr" aria-hidden />
       <span className="hero-corner is-bl" aria-hidden />
       <div className="hero-stage relative z-10">
-        <div
-          className="moon-gate hero-in mx-auto aspect-[3/4] h-[min(76svh,720px)] w-auto max-w-[92vw]"
-        >
+        <div className="moon-gate hero-in mx-auto aspect-[3/4] h-[min(76svh,720px)] w-auto max-w-[92vw]">
           <Image
             src={couplePhoto.src}
             alt={couplePhoto.alt}
@@ -32,14 +29,20 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-copy relative z-10 flex flex-col items-center justify-center text-center">
-        <span aria-hidden className="hero-mark pointer-events-none absolute font-serif text-[clamp(10rem,22vw,18rem)] leading-none text-cinnabar/15">
+        <span
+          aria-hidden
+          className="hero-mark pointer-events-none absolute font-serif text-[clamp(10rem,22vw,18rem)] leading-none text-cinnabar/15"
+        >
           囍
         </span>
         <div className="relative w-full max-w-xl">
-          <p className="hero-in text-[11px] tracking-[0.42em] text-gold uppercase" style={{ animationDelay: "0.2s" }}>
-            Thiệp mời lễ cưới
+          <p
+            className="hero-in text-[11px] tracking-[0.42em] text-gold uppercase"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Thiệp mời
           </p>
-          <h1 className="hero-names mt-4 font-serif text-[clamp(4.6rem,8vw,8rem)] leading-[0.9] font-medium">
+          <h1 className="hero-names mt-4 font-serif text-[clamp(3.2rem,6.4vw,6.4rem)] leading-[0.95] font-medium">
             <span className="hero-in block" style={{ animationDelay: "0.28s" }}>
               {wedding.groom.shortName}
             </span>
@@ -53,38 +56,58 @@ export function Hero() {
               {wedding.bride.shortName}
             </span>
           </h1>
-          <p className="hero-in mt-6 text-lg leading-8 text-muted" style={{ animationDelay: "0.86s" }}>
-            {wedding.groom.name}
-            <span className="mx-2 text-gold">·</span>
-            {wedding.bride.name}
-          </p>
-          <div className="hero-in mt-6" style={{ animationDelay: "0.96s" }}>
+          <div className="hero-in mt-6" style={{ animationDelay: "0.86s" }}>
             <Ornament />
           </div>
-          {weddingDay ? (
-            <p className="hero-in mt-6 text-base tracking-wide text-ink" style={{ animationDelay: "1.05s" }}>
-              {weddingDay.time}
-            </p>
-          ) : null}
-          {wedding.lunarLabel.trim() ? (
-            <p className="hero-in mt-1 text-sm text-muted italic" style={{ animationDelay: "1.16s" }}>
-              {wedding.lunarLabel}
-            </p>
-          ) : null}
-          {asking ? (
-            <p className="hero-in mt-4 text-sm tracking-wide text-ink" style={{ animationDelay: "1.28s" }}>
-              {`Lễ ăn hỏi lúc ${asking.hour} sáng, tại ${asking.venue.toLowerCase()}.`}
-            </p>
-          ) : null}
-          {weddingDay?.hour ? (
-            <p className="hero-in mt-1 text-sm tracking-wide text-ink" style={{ animationDelay: "1.4s" }}>
-              {`Lễ cưới lúc ${weddingDay.hour}, tại ${weddingDay.venue.toLowerCase()}.`}
-            </p>
-          ) : null}
-          {meal ? (
-            <p className="hero-in mt-3 text-sm text-muted" style={{ animationDelay: "1.52s" }}>
-              {`${meal.hour} chiều ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
-            </p>
+          {meal || weddingDay?.hour ? (
+            <div
+              className="hero-when hero-in"
+              style={{
+                animationDelay: "1.05s",
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
+                alignItems: "start",
+                gap: "1.15rem",
+                maxWidth: "34rem",
+                margin: "1.85rem auto 0",
+              }}
+            >
+              {meal ? (
+                <article>
+                  <p className="hero-when-time font-serif text-5xl leading-none">{meal.hour}</p>
+                  <p className="hero-when-day mt-3 text-[11px] tracking-[0.28em] text-gold uppercase">
+                    Chiều thứ Sáu
+                  </p>
+                  <p className="hero-when-note mt-2 text-sm leading-6 text-muted">
+                    Bữa ăn thân mật cùng gia đình
+                  </p>
+                </article>
+              ) : null}
+              {meal && weddingDay?.hour ? (
+                <span
+                  className="hero-when-rule"
+                  style={{
+                    width: "1px",
+                    height: "4.6rem",
+                    marginTop: "0.15rem",
+                    background:
+                      "linear-gradient(180deg, transparent, #c6aa74 18%, #c6aa74 82%, transparent)",
+                  }}
+                  aria-hidden
+                />
+              ) : null}
+              {weddingDay?.hour ? (
+                <article>
+                  <p className="hero-when-time font-serif text-5xl leading-none">{weddingDay.hour}</p>
+                  <p className="hero-when-day mt-3 text-[11px] tracking-[0.28em] text-gold uppercase">
+                    Chiều thứ Bảy
+                  </p>
+                  <p className="hero-when-note mt-2 text-sm leading-6 text-muted">
+                    {`Lễ cưới tại ${weddingDay.venue.toLowerCase()}`}
+                  </p>
+                </article>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </div>

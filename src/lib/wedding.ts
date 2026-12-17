@@ -62,17 +62,19 @@ function shot(file: string, width: number, height: number, alt: string): Photo {
 export const wedding = {
   groom: {
     name: "Trần Trung Hiếu",
-    shortName: "Hiếu",
+    shortName: "Trung Hiếu",
     role: "Chú rể",
     parents: "",
     note: "Chọn một đời bình yên, và chọn người để đi cùng.",
+    portrait: "/photos/groom.webp",
   },
   bride: {
     name: "Tướng Thị Quế",
-    shortName: "Quế",
+    shortName: "Nguyệt Quế",
     role: "Cô dâu",
     parents: "",
     note: "Một nụ cười, một bó hoa, và lời hẹn ở lại.",
+    portrait: "/photos/bride.webp",
   },
   /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
   dateISO: "2026-12-26T14:00:00+07:00",
@@ -174,7 +176,7 @@ export const wedding = {
 };
 
 export const heroPhoto = shot(
-  "Q24_4914",
+  "a01",
   1200,
   1800,
   "Trần Trung Hiếu và Tướng Thị Quế đứng cạnh nhau trên nền trắng",
@@ -183,7 +185,7 @@ export const heroPhoto = shot(
 export const couplePhoto = heroPhoto;
 
 export const quotePhoto = shot(
-  "Q24_5369",
+  "a10",
   1200,
   1800,
   "Hiếu và Quế nhìn nhau trước rèm đỏ",
@@ -193,52 +195,52 @@ export const moments = [
   {
     index: "01",
     title: "Nền trắng",
-    text: "Hai người đứng cạnh nhau, một bó hoa và chiếc hộp nhẫn. Đơn giản, và đủ để nhớ.",
+    text: "Hai người đứng cạnh nhau trên nền trắng, một bó hoa trắng giơ cao.",
     photo: shot(
-      "Q24_4914",
+      "a01",
       1200,
       1800,
-      "Hiếu và Quế đứng trên nền trắng, Quế giơ hoa, Hiếu cầm hộp nhẫn",
+      "Hiếu và Quế đứng trên nền trắng, Quế giơ hoa trắng",
     ),
   },
   {
     index: "02",
     title: "Hoa đỏ",
-    text: "Váy bồng, một bó hoa đỏ, và nụ cười nhìn thẳng về phía trước.",
+    text: "Váy bồng, một bó hoa đỏ, và hai người đứng cạnh nhau.",
     photo: shot(
-      "Q24_5165",
+      "a05",
       1200,
       1800,
-      "Quế giơ bó hoa đỏ, Hiếu nắm tay cô dâu",
+      "Quế cầm bó hoa đỏ, Hiếu đứng cạnh",
     ),
   },
   {
     index: "03",
     title: "Lời hứa",
-    text: "Trước rèm đỏ, hai người cầm tờ lời hứa. Phần còn lại của câu chuyện là những ngày sẽ tới.",
+    text: "Trước rèm đỏ, Quế cầm tờ lời hứa và Hiếu cầm bó hoa.",
     photo: shot(
-      "Q24_5448",
+      "a13",
       1200,
       1800,
-      "Hiếu và Quế cầm tờ lời hứa trước rèm đỏ",
+      "Quế cầm tờ lời hứa, Hiếu cầm bó hoa trước rèm đỏ",
     ),
   },
 ];
 
 export const gallery: Photo[] = [
-  shot("Q24_4914", 1200, 1800, "Đứng cạnh nhau trên nền trắng"),
-  shot("Q24_5165", 1200, 1800, "Bó hoa đỏ"),
-  shot("Q24_5146", 1200, 1800, "Váy bồng và hoa đỏ"),
-  shot("Q24_4902", 1200, 1800, "Hoa giơ cao"),
-  shot("Q24_4963", 1200, 1800, "Dấu hòa bình"),
-  shot("Q24_4976", 1200, 1800, "Cùng chỉ về phía trước"),
-  shot("Q24_5187", 1200, 1800, "Chiếc nơ"),
-  shot("Q24_5209", 1200, 1800, "Tà váy"),
-  shot("Q24_5306", 1200, 1800, "Ly rượu trước rèm đỏ"),
-  shot("Q24_5327", 1200, 1800, "Giữa những mảnh kim tuyến"),
-  shot("Q24_5365", 1200, 1800, "Hoa trước rèm đỏ"),
-  shot("Q24_5369", 1200, 1800, "Nhìn nhau"),
-  shot("Q24_5448", 1200, 1800, "Tờ lời hứa"),
+  shot("a01", 1200, 1800, "Đứng cạnh nhau trên nền trắng"),
+  shot("a02", 1200, 1800, "Hộp nhẫn"),
+  shot("a03", 1200, 1800, "Nhẫn trên ngón tay"),
+  shot("a04", 1200, 1800, "Cùng chỉ về phía trước"),
+  shot("a05", 1200, 1800, "Bó hoa đỏ"),
+  shot("a06", 1200, 1800, "Hoa đỏ giơ cao"),
+  shot("a07", 1200, 1800, "Nhìn nhau"),
+  shot("a08", 1200, 1800, "Quay lại nhìn"),
+  shot("a09", 1200, 1800, "Hoa loa kèn"),
+  shot("a10", 1200, 1800, "Nụ cười trước rèm đỏ"),
+  shot("a11", 1200, 1800, "Ly rượu trước rèm đỏ"),
+  shot("a12", 1200, 1800, "Giữa những mảnh kim tuyến"),
+  shot("a13", 1200, 1800, "Tờ lời hứa"),
 ];
 
 export function displayDate() {
@@ -301,7 +303,7 @@ export function weddingJsonLd() {
     ...(siteUrl
       ? {
           url: siteUrl,
-          image: `${siteUrl}/photos/Q24_4914.webp`,
+          image: `${siteUrl}/photos/a01.webp`,
         }
       : {}),
     organizer: [

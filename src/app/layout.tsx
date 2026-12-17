@@ -25,7 +25,7 @@ const siteUrl = wedding.siteUrl.trim().replace(/\/$/, "");
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: "Hiếu & Quế",
+  applicationName: "Trung Hiếu & Nguyệt Quế",
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   alternates: siteUrl ? { canonical: "/" } : undefined,
   robots: { index: true, follow: true },
