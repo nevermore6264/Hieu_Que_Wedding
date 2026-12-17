@@ -30,7 +30,7 @@ export function ParallaxPhoto({
       const rect = parent.getBoundingClientRect();
       const view = window.innerHeight || 1;
       const progress = (view - rect.top) / (view + rect.height);
-      const shift = (progress - 0.5) * 18;
+      const shift = (progress - 0.5) * 10;
       node.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
     };
     const onScroll = () => {
@@ -48,7 +48,7 @@ export function ParallaxPhoto({
   }, []);
 
   return (
-    <div ref={frame} className="absolute inset-[-8%] will-change-transform">
+    <div ref={frame} className="absolute inset-[-2%] will-change-transform">
       <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={className} />
     </div>
   );

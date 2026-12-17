@@ -1092,10 +1092,15 @@ html:has(.cover) body {
 
 .cover.is-opening {
   pointer-events: none;
+  animation: cover-fade 0.72s ease forwards;
 }
 
-.cover.is-opening .cover-veil {
-  animation: veil-away 3.2s linear forwards;
+.cover.is-opening .cover-veil,
+.cover.is-opening .cover-face,
+.cover.is-opening .cover-card,
+.cover.is-opening .cover-mark,
+.cover.is-opening .cover-watermark-float {
+  animation: none;
 }
 
 .cover.is-opening .cover-mark,
@@ -1208,16 +1213,10 @@ html:has(.cover) body {
   left: 0;
 }
 
-.cover.is-opening .cover-card {
-  animation: none;
-}
-
-.cover.is-opening .cover-face {
-  animation: cover-away 0.28s ease forwards;
-}
-
+.cover.is-opening .cover-card,
+.cover.is-opening .cover-face,
 .cover.is-opening .cover-wing {
-  animation: card-wing-left 3.2s linear forwards;
+  animation: none;
 }
 
 .cover-watermark-float {
@@ -1529,20 +1528,12 @@ html:has(.cover) body {
   }
 }
 
-@keyframes card-wing-left {
-  0% {
+@keyframes cover-fade {
+  from {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
-
-  16% {
-    opacity: 1;
-    transform: translate3d(calc(var(--swing) * 6%), 0, 0);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(calc(var(--swing) * 108%), 0, 0);
+  to {
+    opacity: 0;
   }
 }
 

@@ -4,14 +4,14 @@ import { quotePhoto, wedding } from "@/lib/wedding";
 
 export function QuoteBand() {
   return (
-    <section id="loi-nhan" className="relative h-[80vh] min-h-[520px] overflow-hidden bg-night text-white">
+    <section id="loi-nhan" className="relative aspect-[20/13] overflow-hidden bg-night text-white">
       <ParallaxPhoto
         src={quotePhoto.src}
         alt={quotePhoto.alt}
-        className="object-cover object-[center_22%]"
+        className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
-      <div className="relative flex h-full min-h-[520px] items-end px-6 pb-16">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
+      <div className="relative flex h-full items-end px-6 pb-14">
         <Reveal variant="zoom" className="mx-auto w-full">
         <blockquote className="mx-auto text-center">
           <p className="quote-line font-serif text-[clamp(2rem,5vw,4rem)] leading-snug italic text-balance">

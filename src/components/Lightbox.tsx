@@ -97,11 +97,6 @@ export function Lightbox({
           sizes="100vw"
           className="mx-auto max-h-[78vh] w-auto max-w-full object-contain"
         />
-        <figcaption className="mt-3 text-center text-xs tracking-[0.18em] text-white/70">
-          {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
-          <span className="mx-2">·</span>
-          {photo.alt}
-        </figcaption>
       </figure>
     </div>,
     document.body,

@@ -184,12 +184,10 @@ export const heroPhoto = shot(
 
 export const couplePhoto = heroPhoto;
 
-export const quotePhoto = shot(
-  "a10",
-  1200,
-  1800,
-  "Hiếu và Quế nhìn nhau trước rèm đỏ",
-);
+export const quotePhoto = {
+  ...shot("quote", 1200, 780, "Hiếu và Quế nhìn nhau trước rèm đỏ"),
+  src: "/photos/quote.webp?v=2",
+};
 
 export const moments = [
   {
@@ -229,17 +227,12 @@ export const moments = [
 
 export const gallery: Photo[] = [
   shot("a01", 1200, 1800, "Đứng cạnh nhau trên nền trắng"),
-  shot("a02", 1200, 1800, "Hộp nhẫn"),
   shot("a03", 1200, 1800, "Nhẫn trên ngón tay"),
-  shot("a04", 1200, 1800, "Cùng chỉ về phía trước"),
   shot("a05", 1200, 1800, "Bó hoa đỏ"),
-  shot("a06", 1200, 1800, "Hoa đỏ giơ cao"),
   shot("a07", 1200, 1800, "Nhìn nhau"),
   shot("a08", 1200, 1800, "Quay lại nhìn"),
-  shot("a09", 1200, 1800, "Hoa loa kèn"),
   shot("a10", 1200, 1800, "Nụ cười trước rèm đỏ"),
   shot("a11", 1200, 1800, "Ly rượu trước rèm đỏ"),
-  shot("a12", 1200, 1800, "Giữa những mảnh kim tuyến"),
   shot("a13", 1200, 1800, "Tờ lời hứa"),
 ];
 

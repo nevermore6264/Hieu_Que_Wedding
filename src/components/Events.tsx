@@ -4,48 +4,46 @@ import { Ribbon } from "@/components/Ribbon";
 import { weddingCalendar } from "@/lib/calendar";
 import { wedding, type Ceremony } from "@/lib/wedding";
 
-function Calendar({ event, featured }: { event: Ceremony; featured?: boolean }) {
-  const match = event.time.match(/^(.+?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)\s*$/i);
-
+function Calendar({ event }: { event: Ceremony }) {
   return (
-    <article className="event-card text-center">
-      <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{event.title}</p>
-      {match ? (
-        <>
-          <div className="mt-4 flex items-center justify-center gap-4">
-            <span className="text-[11px] tracking-[0.14em] whitespace-nowrap uppercase">{match[1]}</span>
-            <span className="h-12 w-px bg-gold/40" />
-            <span className={`font-serif leading-none ${featured ? "text-6xl" : "text-5xl"}`}>{match[2]}</span>
-            <span className="h-12 w-px bg-gold/40" />
-            <span className="text-[11px] tracking-[0.14em] whitespace-nowrap uppercase">Tháng {match[3]}</span>
-          </div>
-          <p className="mt-3 text-sm tracking-[0.28em]">{match[4]}</p>
-        </>
-      ) : (
-        <p className="mt-3 text-sm">{event.time}</p>
-      )}
-      {event.hour ? <p className="mt-4 font-serif text-4xl leading-none">{event.hour}</p> : null}
-      {event.note ? <p className="mt-2 text-sm text-muted italic">{event.note}</p> : null}
-      {event.venue ? <p className="mt-3 font-serif text-2xl">{event.venue}</p> : null}
-      {event.address ? <p className="mt-1 text-sm leading-6 text-muted">{event.address}</p> : null}
+    <article className="event-card h-full" style={{ padding: "1.45rem 1.25rem 1.3rem", textAlign: "left" }}>
+      <p className="text-[11px] tracking-[0.28em] text-gold uppercase">{event.eyebrow}</p>
+      <h3 className="mt-2 font-serif text-3xl leading-none font-medium">{event.title}</h3>
+      {event.hour ? <p className="mt-5 font-serif text-5xl leading-none">{event.hour}</p> : null}
+      <p className="mt-4 text-sm leading-6">{event.time}</p>
+      {event.venue ? <p className="mt-4 font-serif text-2xl leading-none">{event.venue}</p> : null}
+      {event.address ? <p className="mt-2 text-sm leading-6 text-muted">{event.address}</p> : null}
+      {event.note ? <p className="mt-3 text-sm leading-6 text-muted">{event.note}</p> : null}
     </article>
   );
 }
 
 export function Events() {
-  const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
-  const others = wedding.events.filter((event) => event.id !== "le-cuoi");
-
   return (
     <section id="lich-trinh" className="paper-ground pb-12">
+      <style>{`
+        .schedule-grid {
+          display: grid;
+          gap: 1rem;
+          margin-top: 2.5rem;
+          padding: 0;
+          list-style: none;
+        }
+        @media (min-width: 800px) {
+          .schedule-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+          }
+        }
+      `}</style>
       <Ribbon>Lịch trình</Ribbon>
-      <div className="mx-auto max-w-5xl px-5 pt-10">
+      <div className="mx-auto max-w-6xl px-5 pt-10">
         {wedding.weddingPlace.trim() ? <p className="text-center text-sm">{wedding.weddingPlace.trim()}</p> : null}
 
-        <ol className="spine stagger">
-          {[...others, ...(weddingDay ? [weddingDay] : [])].map((event, index) => (
-            <li key={event.id} className={`motion-item${index % 2 === 0 ? " is-left" : " is-right"}`}>
-              <Calendar event={event} featured={event.id === "le-cuoi"} />
+        <ol className="schedule-grid">
+          {wedding.events.map((event) => (
+            <li key={event.id}>
+              <Calendar event={event} />
             </li>
           ))}
         </ol>

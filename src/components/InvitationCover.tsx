@@ -27,7 +27,7 @@ export function InvitationCover() {
 
   useEffect(() => {
     if (!opening) return;
-    const timer = window.setTimeout(() => setOpened(true), 3400);
+    const timer = window.setTimeout(() => setOpened(true), 800);
     return () => window.clearTimeout(timer);
   }, [opening]);
 
@@ -50,9 +50,27 @@ export function InvitationCover() {
       aria-modal="true"
       aria-label="Thiệp mời"
       onAnimationEnd={(event) => {
-        if (event.animationName === "veil-away") setOpened(true);
+        if (event.target !== event.currentTarget) return;
+        if (event.animationName === "cover-fade") setOpened(true);
       }}
     >
+      <style>{`
+        .cover.is-opening {
+          animation: cover-fade 0.72s ease forwards !important;
+        }
+        .cover.is-opening .cover-veil,
+        .cover.is-opening .cover-face,
+        .cover.is-opening .cover-card,
+        .cover.is-opening .cover-mark,
+        .cover.is-opening .cover-watermark-float,
+        .cover.is-opening .cover-wing {
+          animation: none !important;
+        }
+        @keyframes cover-fade {
+          from { opacity: 1; }
+          to { opacity: 0; }
+        }
+      `}</style>
       {marks.map((mark) => (
         <span
           key={`${mark.top}-${mark.left}`}
@@ -76,8 +94,6 @@ export function InvitationCover() {
       ))}
 
       <div className="cover-veil" aria-hidden />
-      <div className="cover-wing is-left" aria-hidden />
-      <div className="cover-wing is-right" aria-hidden />
 
       <div className="cover-card">
         <div className="cover-face">
