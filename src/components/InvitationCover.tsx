@@ -1,31 +1,17 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { Ornament } from "@/components/Ornament";
-import { wedding } from "@/lib/wedding";
 
 const marks = [
-  { top: "7%", left: "6%", size: "2.6rem", delay: "0s", duration: "15s", dx: "22px", dy: "-42px", spin: "10deg" },
-  { top: "16%", left: "78%", size: "3.2rem", delay: "-4s", duration: "18s", dx: "-26px", dy: "-34px", spin: "-8deg" },
-  { top: "28%", left: "18%", size: "1.7rem", delay: "-7s", duration: "13s", dx: "16px", dy: "-28px", spin: "14deg" },
-  { top: "34%", left: "90%", size: "2.1rem", delay: "-2s", duration: "17s", dx: "-18px", dy: "-46px", spin: "6deg" },
-  { top: "48%", left: "3%", size: "2.8rem", delay: "-9s", duration: "19s", dx: "20px", dy: "-30px", spin: "-12deg" },
-  { top: "58%", left: "88%", size: "1.8rem", delay: "-5s", duration: "14s", dx: "-14px", dy: "-38px", spin: "9deg" },
-  { top: "70%", left: "12%", size: "3.4rem", delay: "-11s", duration: "20s", dx: "24px", dy: "-32px", spin: "-7deg" },
-  { top: "78%", left: "70%", size: "2.2rem", delay: "-3s", duration: "16s", dx: "-22px", dy: "-40px", spin: "11deg" },
-  { top: "88%", left: "40%", size: "1.9rem", delay: "-8s", duration: "15s", dx: "12px", dy: "-26px", spin: "-9deg" },
-  { top: "12%", left: "42%", size: "1.5rem", delay: "-6s", duration: "12s", dx: "-10px", dy: "-22px", spin: "7deg" },
-  { top: "62%", left: "46%", size: "1.4rem", delay: "-1s", duration: "18s", dx: "18px", dy: "-24px", spin: "-6deg" },
-  { top: "22%", left: "58%", size: "1.6rem", delay: "-10s", duration: "21s", dx: "14px", dy: "-36px", spin: "12deg" },
+  { top: "10%", left: "8%", size: "2.2rem", delay: "0s", duration: "16s", dx: "18px", dy: "-32px", spin: "8deg" },
+  { top: "18%", left: "82%", size: "2.6rem", delay: "-4s", duration: "18s", dx: "-20px", dy: "-28px", spin: "-7deg" },
+  { top: "72%", left: "10%", size: "2.4rem", delay: "-9s", duration: "19s", dx: "16px", dy: "-26px", spin: "-8deg" },
+  { top: "78%", left: "78%", size: "2rem", delay: "-3s", duration: "17s", dx: "-16px", dy: "-30px", spin: "9deg" },
 ];
 
 export function InvitationCover() {
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
-  const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
-  const welcome = wedding.events.find((event) => event.id === "an-hoi");
-  const meal = wedding.events.find((event) => event.id === "bua-an");
-
   useEffect(() => {
     if (opened) return;
     const root = document.documentElement;
@@ -103,35 +89,13 @@ export function InvitationCover() {
         </span>
 
         <div className="relative z-10 text-center text-ivory">
-          <div className="cover-seal mx-auto flex h-14 w-14 items-center justify-center font-serif text-2xl">
+          <div className="cover-seal mx-auto flex h-11 w-11 items-center justify-center font-serif text-xl">
             囍
           </div>
-          <p className="mt-6 font-serif text-[clamp(1.7rem,4vw,2.35rem)] leading-tight">
-            {wedding.groom.name}
-          </p>
-          <p className="my-1 font-serif text-2xl text-gold-2 italic">&</p>
-          <p className="font-serif text-[clamp(1.7rem,4vw,2.35rem)] leading-tight">{wedding.bride.name}</p>
-          <Ornament className="mt-5" />
-          <p className="mt-5 text-sm tracking-wide text-white/85">{weddingDay?.time || wedding.dateLabel}</p>
-          {wedding.lunarLabel.trim() ? (
-            <p className="mt-1 text-sm text-white/55 italic">{wedding.lunarLabel}</p>
-          ) : null}
-          {welcome ? (
-            <p className="mt-3 text-xs tracking-wide text-white/70">
-              {`Lễ ăn hỏi lúc ${welcome.hour} sáng, tại ${welcome.venue.toLowerCase()}.`}
-            </p>
-          ) : null}
-          {weddingDay?.hour ? (
-            <p className="mt-1 text-xs tracking-wide text-white/70">
-              {`Lễ cưới lúc ${weddingDay.hour}, tại ${weddingDay.venue.toLowerCase()}.`}
-            </p>
-          ) : null}
-          {meal ? (
-            <p className="mt-1 text-xs text-white/45">
-              {`${meal.hour} chiều ngày ${meal.time.replace(/^Thứ \S+, /, "").replace(/, \d{4}$/, "")}, mời quý khách dự bữa cơm thân mật cùng gia đình.`}
-            </p>
-          ) : null}
-          <p className="mt-5 text-[11px] uppercase tracking-[0.42em] text-gold-2">Thân mời</p>
+          <p className="mt-7 font-serif text-[clamp(2rem,5vw,2.7rem)] leading-tight">Trần Hiếu</p>
+          <p className="my-2 font-serif text-2xl text-gold-2 italic">&</p>
+          <p className="font-serif text-[clamp(2rem,5vw,2.7rem)] leading-tight">Nguyệt Quế</p>
+          <p className="mt-5 text-[13px] tracking-[0.18em] text-white/70">26.12.2026</p>
           <button type="button" onClick={open} className="cover-open">
             <span className="cover-open-ring" aria-hidden />
             <span className="cover-open-ring is-late" aria-hidden />
