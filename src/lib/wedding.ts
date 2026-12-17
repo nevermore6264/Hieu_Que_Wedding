@@ -66,7 +66,7 @@ export const wedding = {
     role: "Chú rể",
     parents: "",
     note: "Có Quế, một đời cũng bình yên.",
-    portrait: "/photos/groom.webp",
+    portrait: "/photos/groom.webp?v=2",
   },
   bride: {
     name: "Tướng Thị Quế",
@@ -74,7 +74,7 @@ export const wedding = {
     role: "Cô dâu",
     parents: "",
     note: "Có Hiếu, một nụ cười cũng đủ.",
-    portrait: "/photos/bride.webp",
+    portrait: "/photos/bride.webp?v=2",
   },
   /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
   dateISO: "2026-12-26T14:00:00+07:00",

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { wedding } from "@/lib/wedding";
 
 function Person({
@@ -10,27 +9,6 @@ function Person({
 }) {
   return (
     <div className="motion-item" data-from={from}>
-      <div
-        className="couple-portrait"
-        style={{
-          position: "relative",
-          width: "min(100%, 17.5rem)",
-          aspectRatio: "4 / 5",
-          margin: "0 auto 1.15rem",
-          overflow: "hidden",
-          borderRadius: "8.5rem 8.5rem 1rem 1rem",
-          background: "#f7f1e6",
-          boxShadow: "0 0 0 2px #b08950, 0 0 0 5px #f3ece2, 0 0 0 6px rgba(142, 47, 43, 0.32)",
-        }}
-      >
-        <Image
-          src={person.portrait}
-          alt={`${person.role} ${person.shortName}`}
-          fill
-          sizes="280px"
-          className="object-cover"
-        />
-      </div>
       <article className="name-plaque">
         <p className="plaque-mark" aria-hidden>
           {person.shortName}
@@ -50,10 +28,10 @@ export function Couple() {
       <style>{`
         @media (min-width: 768px) {
           #doi-uyen-uong .couple-seal {
-            align-self: start !important;
+            align-self: center !important;
             height: auto !important;
-            justify-content: flex-start !important;
-            margin-top: calc((17.5rem * 1.25 - 10.8rem) / 2) !important;
+            justify-content: center !important;
+            margin-top: 0 !important;
           }
         }
       `}</style>
@@ -62,7 +40,7 @@ export function Couple() {
         <p className="mt-4 font-serif text-3xl leading-snug italic">Một chuyện tình giản dị.</p>
         <div
           className="stagger mt-12 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6"
-          style={{ alignItems: "start" }}
+          style={{ alignItems: "center" }}
         >
           <Person person={wedding.groom} from="left" />
           <div className="couple-seal">

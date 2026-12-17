@@ -229,6 +229,25 @@ export function MusicToggle() {
 
   return (
     <div className="music-dock">
+      <style>{`
+        .music-icons {
+          position: relative;
+          width: 30px;
+          height: 30px;
+        }
+        .music-icons .music-mark {
+          position: absolute;
+          inset: 0;
+          width: 30px;
+          height: 30px;
+        }
+        .music-pause { opacity: 0; }
+        .music-orb.is-on .music-note { opacity: 0; }
+        .music-orb.is-on .music-pause { opacity: 1; }
+        @media (prefers-reduced-motion: no-preference) {
+          .music-icons .music-mark { transition: opacity 0.18s ease; }
+        }
+      `}</style>
       <div ref={hostRef} />
       <button
         type="button"
@@ -239,7 +258,10 @@ export function MusicToggle() {
       >
         <span className="music-ripple" aria-hidden />
         <span className="music-ripple music-ripple-late" aria-hidden />
-        <MusicNote />
+        <span className="music-icons">
+          <MusicNote />
+          <MusicPause />
+        </span>
       </button>
     </div>
   );
@@ -247,16 +269,25 @@ export function MusicToggle() {
 
 function MusicNote() {
   return (
-    <svg className="music-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <ellipse cx="12.4" cy="22.4" rx="3.5" ry="2.35" fill="currentColor" transform="rotate(-26 12.4 22.4)" />
-      <path d="M15.2 21.2V8.4" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" />
+    <svg className="music-mark music-note" viewBox="0 0 32 32" aria-hidden="true">
+      <ellipse cx="12.6" cy="22.5" rx="3.7" ry="2.45" fill="currentColor" transform="rotate(-24 12.6 22.5)" />
+      <path d="M15.6 21.3V8.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
       <path
-        d="M15.2 8.4c2.7.55 5.2 2.15 6.1 4.35"
+        d="M15.6 8.5c3.15.35 6.15 2.15 7.15 4.65"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.55"
         strokeLinecap="round"
       />
+    </svg>
+  );
+}
+
+function MusicPause() {
+  return (
+    <svg className="music-mark music-pause" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="10.1" y="8.8" width="3.2" height="14.4" rx="1.6" fill="currentColor" />
+      <rect x="18.7" y="8.8" width="3.2" height="14.4" rx="1.6" fill="currentColor" />
     </svg>
   );
 }

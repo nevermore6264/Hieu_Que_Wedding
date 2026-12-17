@@ -13,6 +13,48 @@ export function Hero() {
     >
       <div className="hero-glow hero-glow-photo" aria-hidden />
       <div className="hero-glow hero-glow-names" aria-hidden />
+      <style>{`
+        #dau-trang .hero-when {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+          align-items: start;
+          gap: 1.15rem;
+          max-width: 34rem;
+          margin: 1.85rem auto 0;
+        }
+        #dau-trang .hero-when-rule {
+          width: 1px;
+          height: 4.6rem;
+          margin-top: 0.15rem;
+          background: linear-gradient(180deg, transparent, #c6aa74 18%, #c6aa74 82%, transparent);
+        }
+        @media (max-width: 700px) {
+          #dau-trang .hero-when {
+            grid-template-columns: minmax(0, 18rem) !important;
+            justify-content: center;
+            gap: 0.9rem !important;
+          }
+          #dau-trang .hero-when-rule {
+            width: 6.5rem !important;
+            height: 1px !important;
+            margin: 0.1rem auto 0 !important;
+            background: linear-gradient(90deg, transparent, #c6aa74, transparent) !important;
+          }
+          #dau-trang .hero-when-day {
+            letter-spacing: 0.16em !important;
+          }
+          #dau-trang .hero-when-note {
+            font-size: 0.95rem;
+            line-height: 1.45;
+          }
+          #dau-trang .hero-corner,
+          #dau-trang.hero-ground::before,
+          #dau-trang.hero-ground::after {
+            width: 2.6rem;
+            height: 2.6rem;
+          }
+        }
+      `}</style>
       <span className="hero-corner is-tr" aria-hidden />
       <span className="hero-corner is-bl" aria-hidden />
       <div className="hero-stage relative z-10">
@@ -60,18 +102,7 @@ export function Hero() {
             <Ornament />
           </div>
           {meal || weddingDay?.hour ? (
-            <div
-              className="hero-when hero-in"
-              style={{
-                animationDelay: "1.05s",
-                display: "grid",
-                gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
-                alignItems: "start",
-                gap: "1.15rem",
-                maxWidth: "34rem",
-                margin: "1.85rem auto 0",
-              }}
-            >
+            <div className="hero-when hero-in" style={{ animationDelay: "1.05s" }}>
               {meal ? (
                 <article>
                   <p className="hero-when-time font-serif text-5xl leading-none">{meal.hour}</p>
@@ -84,17 +115,7 @@ export function Hero() {
                 </article>
               ) : null}
               {meal && weddingDay?.hour ? (
-                <span
-                  className="hero-when-rule"
-                  style={{
-                    width: "1px",
-                    height: "4.6rem",
-                    marginTop: "0.15rem",
-                    background:
-                      "linear-gradient(180deg, transparent, #c6aa74 18%, #c6aa74 82%, transparent)",
-                  }}
-                  aria-hidden
-                />
+                <span className="hero-when-rule" aria-hidden />
               ) : null}
               {weddingDay?.hour ? (
                 <article>

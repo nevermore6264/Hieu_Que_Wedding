@@ -38,7 +38,7 @@ export function SiteMotion() {
       if (!reduce) {
         const view = window.innerHeight || 1;
         const photos = document.querySelectorAll<HTMLImageElement>(
-          "#doi-uyen-uong .couple-portrait img, #khoanh-khac .moment-photo img, #loi-nhan img",
+          "#khoanh-khac .moment-photo img",
         );
         photos.forEach((img) => {
           const rect = img.getBoundingClientRect();
@@ -134,9 +134,6 @@ export function SiteMotion() {
             animation: scroll-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
           }
           #lich-trinh.is-seen .schedule-grid li:nth-child(2) .event-card { animation-delay: 0.16s; }
-          #loi-nhan.is-seen blockquote {
-            animation: scroll-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-          }
           #tham-du.is-seen form > * {
             animation: scroll-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
           }

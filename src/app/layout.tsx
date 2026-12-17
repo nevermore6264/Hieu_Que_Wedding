@@ -18,7 +18,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const title = `Thiệp mời lễ cưới của ${wedding.groom.name} & ${wedding.bride.name}`;
+const title = `Thiệp mời lễ cưới · ${wedding.groom.shortName} & ${wedding.bride.shortName}`;
 const description = `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. 17:00 chiều ngày 25 tháng 12 năm 2026, mời quý khách dự bữa ăn thân mật cùng gia đình. Lễ cưới lúc 14:00 ngày 26 tháng 12 tại nhà trai.`;
 const siteUrl = wedding.siteUrl.trim().replace(/\/$/, "");
 
