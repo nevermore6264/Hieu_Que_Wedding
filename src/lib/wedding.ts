@@ -65,7 +65,7 @@ export const wedding = {
     shortName: "Trung Hiếu",
     role: "Chú rể",
     parents: "",
-    note: "Chọn một đời bình yên, và chọn người để đi cùng.",
+    note: "Có Quế, một đời cũng bình yên.",
     portrait: "/photos/groom.webp",
   },
   bride: {
@@ -73,7 +73,7 @@ export const wedding = {
     shortName: "Nguyệt Quế",
     role: "Cô dâu",
     parents: "",
-    note: "Một nụ cười, một bó hoa, và lời hẹn ở lại.",
+    note: "Có Hiếu, một nụ cười cũng đủ.",
     portrait: "/photos/bride.webp",
   },
   /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
@@ -140,22 +140,12 @@ export const wedding = {
     {
       id: "bua-an",
       eyebrow: "Chiều 25",
-      title: "Bữa cơm",
+      title: "Bữa ăn thân mật",
       time: "Thứ Sáu, 25 tháng 12, 2026",
       hour: "17:00",
       venue: "",
       address: "",
       note: "Âm lịch ngày 17 tháng 11 năm Bính Ngọ",
-    },
-    {
-      id: "an-hoi",
-      eyebrow: "Sáng 26",
-      title: "Lễ ăn hỏi",
-      time: "Thứ Bảy, 26 tháng 12, 2026",
-      hour: "7:00",
-      venue: "Nhà gái",
-      address: "Thôn Khe Đảng, Xã Yên Sơn, tỉnh Tuyên Quang",
-      note: "Âm lịch ngày 18 tháng 11 năm Bính Ngọ",
     },
     {
       id: "le-cuoi",
@@ -186,14 +176,14 @@ export const couplePhoto = heroPhoto;
 
 export const quotePhoto = {
   ...shot("quote", 1200, 780, "Hiếu và Quế nhìn nhau trước rèm đỏ"),
-  src: "/photos/quote.webp?v=2",
+  src: "/photos/quote.webp?v=3",
 };
 
 export const moments = [
   {
     index: "01",
     title: "Hoa trắng",
-    text: "Quế giơ hoa, Hiếu nắm tay đứng bên.",
+    text: "Hoa trắng, cho ngày mới bắt đầu.",
     photo: shot(
       "a01",
       1200,
@@ -204,7 +194,7 @@ export const moments = [
   {
     index: "02",
     title: "Hoa đỏ",
-    text: "Quế khoác tay Hiếu.",
+    text: "Hoa đỏ, cho ngày khoác tay nhau.",
     photo: shot(
       "a05",
       1200,
@@ -215,7 +205,7 @@ export const moments = [
   {
     index: "03",
     title: "Lời hứa",
-    text: "Quế cầm tờ lời hứa, Hiếu cầm hoa.",
+    text: "Lời hứa, cho những ngày ở lại.",
     photo: shot(
       "a13",
       1200,
@@ -287,7 +277,7 @@ export function weddingJsonLd() {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `Lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}`,
-    description: `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. 17:00 chiều ngày 25 tháng 12 năm 2026, mời quý khách dự bữa cơm thân mật cùng gia đình. Lễ ăn hỏi lúc 7:00 sáng ngày 26 tháng 12 năm 2026 tại nhà gái. Lễ cưới lúc 14:00 cùng ngày tại nhà trai.`,
+    description: `Thiệp mời lễ cưới của ${wedding.groom.name} và ${wedding.bride.name}. 17:00 chiều ngày 25 tháng 12 năm 2026, mời quý khách dự bữa ăn thân mật cùng gia đình. Lễ cưới lúc 14:00 ngày 26 tháng 12 năm 2026 tại nhà trai.`,
     startDate: wedding.dateISO,
     endDate: "2026-12-26T23:59:59+07:00",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

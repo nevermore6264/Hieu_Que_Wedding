@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { gallery } from "@/lib/wedding";
 import { Lightbox } from "@/components/Lightbox";
-import { Ornament } from "@/components/Ornament";
 import { Ribbon } from "@/components/Ribbon";
 
 const places = [-3, -2, -1, 0, 1, 2, 3];
@@ -85,26 +84,6 @@ export function Gallery() {
               </button>
             );
           })}
-        </div>
-
-        <Ornament className="mt-7" />
-        <div className="mt-5 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 text-2xl text-gold transition hover:bg-gold hover:text-ivory"
-            aria-label="Ảnh trước"
-            onClick={() => go(-1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 text-2xl text-gold transition hover:bg-gold hover:text-ivory"
-            aria-label="Ảnh sau"
-            onClick={() => go(1)}
-          >
-            ›
-          </button>
         </div>
       </div>
       <Lightbox photos={gallery} index={open} onClose={close} setIndex={setOpen} />

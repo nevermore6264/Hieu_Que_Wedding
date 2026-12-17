@@ -29,24 +29,6 @@ export function Footer() {
           </p>
           <Ornament className="mt-6" />
 
-          <div className="stagger mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
-            {wedding.events.map((item) => {
-              const parts = item.time.match(/^(.*?),\s*(\d+)\s+tháng\s+(\d+),\s*(\d+)/i);
-              return (
-                <div key={item.id} className="motion-item border border-white/15 px-5 py-5">
-                  <p className="text-[11px] tracking-[0.28em] text-gold-2 uppercase">{item.eyebrow}</p>
-                  <p className="mt-2 font-serif text-2xl">{item.title}</p>
-                  {parts ? <p className="mt-3 font-serif text-5xl leading-none">{parts[2]}</p> : null}
-                  <p className="mt-2 text-sm text-white/65">{parts ? `tháng ${parts[3]}, ${parts[4]}` : item.time}</p>
-                  {item.hour ? <p className="mt-2 font-serif text-2xl text-gold-2">{item.hour}</p> : null}
-                  {item.venue ? <p className="text-sm text-white/70">{item.venue}</p> : null}
-                  {parts ? <p className="text-sm text-white/40">{parts[1]}</p> : null}
-                  {item.note ? <p className="mt-2 text-sm text-white/45 italic">{item.note}</p> : null}
-                </div>
-              );
-            })}
-          </div>
-
           <nav className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3" aria-label="Cuối trang">
             {links.map((link) => (
               <a

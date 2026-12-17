@@ -60,7 +60,8 @@ export default async function KhachPage({
             name="code"
             type="password"
             autoComplete="current-password"
-            className="mt-2 w-full border-0 border-b border-gold/40 bg-transparent py-3 font-serif text-2xl outline-none"
+            placeholder="Nhập mã"
+            className="mt-3 w-full rounded-full border border-gold/50 bg-white px-5 py-3 text-[15px] text-ink outline-none placeholder:text-[#9a8d7c] focus:border-gold"
           />
           {query.sai ? <p className="mt-3 text-sm text-[#8a3d32]">Mã chưa đúng.</p> : null}
           <button

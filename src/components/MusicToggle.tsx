@@ -239,7 +239,7 @@ export function MusicToggle() {
       >
         <span className="music-ripple" aria-hidden />
         <span className="music-ripple music-ripple-late" aria-hidden />
-        {playing ? <MusicNote /> : <MusicStaff />}
+        <MusicNote />
       </button>
     </div>
   );
@@ -257,28 +257,6 @@ function MusicNote() {
         strokeWidth="1.4"
         strokeLinecap="round"
       />
-    </svg>
-  );
-}
-
-function MusicStaff() {
-  return (
-    <svg className="music-mark music-staff" viewBox="0 0 32 32" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeLinecap="round">
-        <path d="M7 11.6h18M7 14.15h18M7 16.7h18M7 19.25h18M7 21.8h18" strokeWidth="0.7" />
-        <path d="M7 11.6v10.2" strokeWidth="0.95" />
-      </g>
-      <g className="music-staff-note">
-        <ellipse cx="17.8" cy="17.55" rx="2.35" ry="1.6" fill="currentColor" transform="rotate(-26 17.8 17.55)" />
-        <path d="M19.7 16.8V10.4" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
-        <path
-          d="M19.7 10.4c1.7.35 3.2 1.35 3.8 2.7"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.05"
-          strokeLinecap="round"
-        />
-      </g>
     </svg>
   );
 }

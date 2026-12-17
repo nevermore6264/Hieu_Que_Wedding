@@ -25,13 +25,14 @@ export function Events() {
         .schedule-grid {
           display: grid;
           gap: 1rem;
-          margin-top: 2.5rem;
+          width: min(46rem, 100%);
+          margin: 2.5rem auto 0;
           padding: 0;
           list-style: none;
         }
         @media (min-width: 800px) {
           .schedule-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1.15rem;
           }
         }

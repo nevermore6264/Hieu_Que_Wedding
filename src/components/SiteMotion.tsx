@@ -35,6 +35,19 @@ export function SiteMotion() {
           spine.style.setProperty("--line", line.toFixed(3));
         }
       }
+      if (!reduce) {
+        const view = window.innerHeight || 1;
+        const photos = document.querySelectorAll<HTMLImageElement>(
+          "#doi-uyen-uong .couple-portrait img, #khoanh-khac .moment-photo img, #loi-nhan img",
+        );
+        photos.forEach((img) => {
+          const rect = img.getBoundingClientRect();
+          if (rect.bottom < -40 || rect.top > view + 40) return;
+          const place = (rect.top + rect.height / 2) / view - 0.5;
+          const shift = Math.max(-22, Math.min(22, place * -34));
+          img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+        });
+      }
     };
     const markScroll = () => {
       document.documentElement.classList.toggle("is-scrolled", window.scrollY > 28);
@@ -108,5 +121,38 @@ export function SiteMotion() {
     };
   }, []);
 
-  return <div ref={bar} className="scroll-progress" aria-hidden />;
+  return (
+    <>
+      <style>{`
+        @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+          #khoanh-khac.is-seen .moment-grid article {
+            animation: scroll-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+          #khoanh-khac.is-seen .moment-grid article:nth-child(2) { animation-delay: 0.12s; }
+          #khoanh-khac.is-seen .moment-grid article:nth-child(3) { animation-delay: 0.24s; }
+          #lich-trinh.is-seen .event-card {
+            animation: scroll-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+          #lich-trinh.is-seen .schedule-grid li:nth-child(2) .event-card { animation-delay: 0.16s; }
+          #loi-nhan.is-seen blockquote {
+            animation: scroll-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+          }
+          #tham-du.is-seen form > * {
+            animation: scroll-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+          #tham-du.is-seen form > *:nth-child(2) { animation-delay: 0.08s; }
+          #tham-du.is-seen form > *:nth-child(3) { animation-delay: 0.16s; }
+          #tham-du.is-seen form > *:nth-child(4) { animation-delay: 0.24s; }
+          #mung-cuoi.is-seen .gift-open {
+            animation: scroll-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+        }
+        @keyframes scroll-rise {
+          from { opacity: 0; transform: translateY(42px); }
+          to { opacity: 1; transform: none; }
+        }
+      `}</style>
+      <div ref={bar} className="scroll-progress" aria-hidden />
+    </>
+  );
 }
