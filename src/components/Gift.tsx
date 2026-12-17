@@ -57,6 +57,37 @@ export function Gift() {
 
   const dialog = (
     <div className="gift-backdrop" role="presentation" onClick={() => setOpen(false)}>
+      <style>{`
+        @media (max-width: 700px) {
+          .gift-backdrop {
+            align-items: stretch !important;
+            padding: 0 !important;
+            background: #faf7f2 !important;
+          }
+          .gift-panel {
+            width: 100% !important;
+            height: 100svh !important;
+            max-height: 100svh !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+          }
+          .gift-panel-head {
+            padding: calc(0.9rem + env(safe-area-inset-top)) 3rem 0.75rem !important;
+          }
+          .gift-panel-rule { display: none !important; }
+          .gift-panel-head h3 {
+            font-size: 1.45rem !important;
+            letter-spacing: 0.08em !important;
+            white-space: nowrap;
+          }
+          .gift-sides {
+            padding: 0.35rem 1rem calc(1.5rem + env(safe-area-inset-bottom)) !important;
+          }
+          .gift-actions { flex-wrap: nowrap !important; }
+          .gift-save { flex: 1 1 0; }
+        }
+      `}</style>
       <div
         className="gift-panel"
         role="dialog"

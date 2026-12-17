@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { lockKhach, unlockKhach } from "@/app/khach/actions";
+import { Ornament } from "@/components/Ornament";
 import { readRsvps, viewToken, type Attendance, type RsvpEntry } from "@/lib/rsvp-book";
 import { wedding } from "@/lib/wedding";
 
@@ -76,58 +77,90 @@ export default async function KhachPage({
   }
 
   const entries = await readRsvps();
-  const coming = entries.filter((entry) => entry.attendance === "yes");
-  const people = coming.reduce((sum, entry) => sum + entry.guests, 0);
+  const coming = entries.filter((entry) => entry.attendance === "yes").length;
+  const later = entries.filter((entry) => entry.attendance === "later").length;
+  const counts = [
+    { label: "Lời chúc", value: entries.length },
+    { label: "Sẽ đến", value: coming },
+    { label: "Để sau", value: later },
+  ];
 
   return (
-    <main className="paper-ground min-h-svh px-5 py-12 text-ink md:px-10">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] tracking-[0.32em] text-gold uppercase">Hai gia đình</p>
-            <h1 className="mt-2 font-serif text-5xl">Lời xác nhận</h1>
-            <p className="mt-3 text-sm text-muted">
-              {entries.length} lời xác nhận · {people} người sẽ đến
-            </p>
-          </div>
+    <main className="khach-book paper-ground min-h-svh px-5 py-14 text-ink md:px-8 md:py-20">
+      <style>{`
+        .khach-sheet {
+          border: 1px solid rgba(143, 112, 68, 0.38);
+          background: rgba(250, 247, 242, 0.82);
+          box-shadow: inset 0 0 0 7px rgba(250, 247, 242, 0.92), inset 0 0 0 8px rgba(142, 47, 43, 0.22);
+        }
+        .khach-count {
+          border: 1px solid rgba(143, 112, 68, 0.28);
+          background: rgba(255, 252, 247, 0.7);
+        }
+        .khach-card {
+          border: 1px solid rgba(143, 112, 68, 0.3);
+          background: rgba(255, 252, 247, 0.78);
+        }
+        .khach-mark.is-yes { color: #8e2f2b; }
+        .khach-mark.is-later { color: #8f7044; }
+        .khach-mark.is-no { color: #8a8175; }
+      `}</style>
+      <div className="mx-auto max-w-3xl">
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-[11px] tracking-[0.34em] text-gold uppercase">Hai gia đình</p>
           <form action={lockKhach}>
-            <button type="submit" className="text-[11px] tracking-[0.22em] text-gold uppercase">
+            <button
+              type="submit"
+              className="rounded-full border border-gold/50 px-4 py-2 text-[11px] tracking-[0.22em] text-gold uppercase"
+            >
               Đóng
             </button>
           </form>
         </div>
+        <h1 className="mt-4 font-serif text-5xl leading-none md:text-6xl">Lời xác nhận</h1>
+        <Ornament className="mt-6" align="start" />
+
+        <div className="mt-8 grid grid-cols-3 gap-3">
+          {counts.map((count) => (
+            <p key={count.label} className="khach-count px-3 py-4 text-center">
+              <span className="block font-sans text-3xl leading-none font-medium tabular-nums md:text-4xl">{count.value}</span>
+              <span className="mt-2 block text-[10px] tracking-[0.18em] text-gold uppercase">{count.label}</span>
+            </p>
+          ))}
+        </div>
 
         {entries.length === 0 ? (
-          <p className="mt-12 font-serif text-2xl">Chưa có khách nào gửi.</p>
-        ) : (
-          <div className="mt-8 overflow-x-auto border border-gold/30 bg-paper">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="text-[11px] tracking-[0.18em] text-gold uppercase">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Khách</th>
-                  <th className="px-4 py-3 font-medium">Điện thoại</th>
-                  <th className="px-4 py-3 font-medium">Tham dự</th>
-                  <th className="px-4 py-3 font-medium">Số người</th>
-                  <th className="px-4 py-3 font-medium">Buổi</th>
-                  <th className="px-4 py-3 font-medium">Lời chúc</th>
-                  <th className="px-4 py-3 font-medium">Lúc gửi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {entries.map((entry) => (
-                  <tr key={entry.id} className="border-t border-gold/20 align-top">
-                    <td className="px-4 py-3 font-serif text-xl">{entry.name}</td>
-                    <td className="px-4 py-3">{entry.phone || "—"}</td>
-                    <td className="px-4 py-3">{attendanceLabel[entry.attendance]}</td>
-                    <td className="px-4 py-3">{entry.attendance === "yes" ? entry.guests : "—"}</td>
-                    <td className="px-4 py-3">{sessions(entry) || "—"}</td>
-                    <td className="px-4 py-3">{entry.message || "—"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{when(entry.createdAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="khach-sheet mt-8 px-6 py-14 text-center md:px-10">
+            <p className="font-serif text-3xl italic">Chưa có khách nào gửi.</p>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
+              Lời chúc gửi từ thiệp sẽ hiện ở đây.
+            </p>
           </div>
+        ) : (
+          <ul className="mt-8 space-y-4">
+            {entries.map((entry) => {
+              const note = [entry.phone, sessions(entry), entry.guests > 1 ? `${entry.guests} người` : ""]
+                .filter(Boolean)
+                .join(" · ");
+              return (
+                <li key={entry.id} className="khach-card px-5 py-5 md:px-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 className="font-serif text-2xl">{entry.name}</h2>
+                    <p className={`khach-mark is-${entry.attendance} text-[11px] tracking-[0.18em] uppercase`}>
+                      {attendanceLabel[entry.attendance]}
+                    </p>
+                  </div>
+                  {entry.message ? (
+                    <p className="mt-3 font-serif text-xl leading-8 italic">“{entry.message}”</p>
+                  ) : null}
+                  <p className="mt-3 text-[13px] text-muted">
+                    {when(entry.createdAt)}
+                    {note ? ` · ${note}` : ""}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </main>
