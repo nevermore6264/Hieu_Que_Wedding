@@ -61,14 +61,29 @@ export function Footer() {
           25% { opacity: 1; }
           100% { opacity: 0; transform: translateY(-46px) scale(1); }
         }
+        .footer-names {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          margin-top: 1.6rem;
+          font-family: var(--font-serif);
+          font-size: clamp(2.7rem, 7vw, 4.4rem);
+          line-height: 0.95;
+        }
+        .footer-seal {
+          display: grid;
+          width: 2.5rem;
+          height: 2.5rem;
+          place-items: center;
+          margin: 0.7rem 0;
+          border: 1px solid rgba(198, 170, 116, 0.75);
+          color: #e7b2ac;
+          font-size: 1.15rem;
+          line-height: 1;
+          box-shadow: inset 0 0 0 3px #14110e, inset 0 0 0 4px rgba(142, 47, 43, 0.55);
+        }
       `}</style>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c6aa74] to-transparent" />
-      <p
-        className="pointer-events-none absolute top-6 left-1/2 -translate-x-1/2 font-serif text-[14rem] leading-none text-cinnabar/25"
-        aria-hidden
-      >
-        囍
-      </p>
       <Reveal variant="zoom">
         <div className="relative mx-auto max-w-4xl px-5 py-16 text-center md:px-10 md:py-20">
           <p className="thanks">
@@ -84,8 +99,12 @@ export function Footer() {
               ))}
             </span>
           </p>
-          <p className="mt-4 font-serif text-5xl leading-none font-medium md:text-7xl">
-            {wedding.groom.shortName} <span className="text-gold-2 italic">&</span> {wedding.bride.shortName}
+          <p className="footer-names">
+            <span>{wedding.groom.shortName}</span>
+            <span className="footer-seal" aria-hidden>
+              囍
+            </span>
+            <span>{wedding.bride.shortName}</span>
           </p>
           <Ornament className="mt-6" />
 
