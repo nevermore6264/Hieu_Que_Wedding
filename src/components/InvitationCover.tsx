@@ -99,7 +99,10 @@ export function InvitationCover() {
           <button type="button" onClick={open} className="cover-open">
             <span className="cover-open-ring" aria-hidden />
             <span className="cover-open-ring is-late" aria-hidden />
-            Mở thiệp
+            <span className="cover-open-sheen" aria-hidden />
+            <span className="cover-open-gem" aria-hidden />
+            <span className="cover-open-label">Mở thiệp</span>
+            <span className="cover-open-gem" aria-hidden />
           </button>
         </div>
         </div>
