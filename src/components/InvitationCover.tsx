@@ -89,13 +89,13 @@ export function InvitationCover() {
         </span>
 
         <div className="relative z-10 text-center text-ivory">
-          <div className="cover-seal mx-auto flex h-11 w-11 items-center justify-center font-serif text-xl">
+          <div className="cover-seal mx-auto flex h-14 w-14 items-center justify-center font-serif text-2xl">
             囍
           </div>
-          <p className="mt-7 font-serif text-[clamp(2rem,5vw,2.7rem)] leading-tight">Trần Hiếu</p>
-          <p className="my-2 font-serif text-2xl text-gold-2 italic">&</p>
-          <p className="font-serif text-[clamp(2rem,5vw,2.7rem)] leading-tight">Nguyệt Quế</p>
-          <p className="mt-5 text-[13px] tracking-[0.18em] text-white/70">26.12.2026</p>
+          <p className="mt-8 font-serif text-[clamp(2.35rem,5.4vw,3.15rem)] leading-tight">Trung Hiếu</p>
+          <p className="my-3 font-serif text-3xl text-gold-2 italic">&</p>
+          <p className="font-serif text-[clamp(2.35rem,5.4vw,3.15rem)] leading-tight">Nguyệt Quế</p>
+          <span className="cover-rule" aria-hidden />
           <button type="button" onClick={open} className="cover-open">
             <span className="cover-open-ring" aria-hidden />
             <span className="cover-open-ring is-late" aria-hidden />

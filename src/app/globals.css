@@ -1105,19 +1105,35 @@ html:has(.cover) body {
 .cover-card {
   position: relative;
   z-index: 2;
-  width: min(92vw, 380px);
+  width: min(92vw, 460px);
   perspective: 1400px;
-  animation: cover-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, cover-float 6s ease-in-out 0.9s infinite;
+  animation: cover-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both, cover-float 7.5s ease-in-out 1.15s infinite;
+}
+
+.cover-card::before {
+  content: "";
+  position: absolute;
+  inset: -22% -12%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(214, 186, 132, 0.34), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
 }
 
 .cover-face {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(214, 190, 146, 0.48);
-  border-radius: 1.4rem;
-  background: linear-gradient(180deg, rgba(92, 76, 60, 0.96), rgba(54, 44, 34, 0.98));
-  padding: 2rem 1.8rem 1.7rem;
-  box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(232, 210, 168, 0.62);
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 210, 168, 0.16), transparent 46%),
+    linear-gradient(180deg, rgba(98, 80, 62, 0.97), rgba(58, 46, 36, 0.98));
+  padding: 2.7rem 2.3rem 2.25rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 220, 0.16),
+    inset 0 0 0 8px rgba(54, 44, 34, 0.45),
+    inset 0 0 0 9px rgba(198, 170, 116, 0.55),
+    0 40px 90px -30px rgba(0, 0, 0, 0.72);
 }
 
 .cover-wing {
@@ -1221,13 +1237,21 @@ html:has(.cover) body {
   user-select: none;
 }
 
+.cover-rule {
+  display: block;
+  width: 4.75rem;
+  height: 1px;
+  margin: 1.7rem auto 0;
+  background: linear-gradient(90deg, transparent, #f0e2c4 20%, #c6aa74 50%, #f0e2c4 80%, transparent);
+}
+
 .cover-open {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.6rem;
-  margin-top: 1.15rem;
+  min-height: 3.85rem;
+  margin-top: 1.45rem;
   padding: 0 2.6rem;
   border: 0;
   border-radius: 999px;
@@ -1265,7 +1289,9 @@ html:has(.cover) body {
   background: rgba(142, 47, 43, 0.22);
   box-shadow: inset 0 0 0 4px rgba(210, 90, 82, 0.45);
   transform: rotate(-8deg);
-  animation: seal-glow 2.8s ease-in-out infinite;
+  animation:
+    seal-stamp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both,
+    seal-glow 2.8s ease-in-out 1.05s infinite;
 }
 
 .section-ribbon {
@@ -1426,7 +1452,7 @@ html:has(.cover) body {
 @keyframes cover-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
+    transform: translateY(36px) scale(0.9);
   }
   to {
     opacity: 1;
@@ -1440,7 +1466,7 @@ html:has(.cover) body {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
   }
 }
 
