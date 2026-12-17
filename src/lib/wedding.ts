@@ -194,8 +194,8 @@ export const quotePhoto = shot(
 export const moments = [
   {
     index: "01",
-    title: "Nền trắng",
-    text: "Hai người đứng cạnh nhau trên nền trắng, một bó hoa trắng giơ cao.",
+    title: "Hoa trắng",
+    text: "Quế giơ hoa, Hiếu nắm tay đứng bên.",
     photo: shot(
       "a01",
       1200,
@@ -206,7 +206,7 @@ export const moments = [
   {
     index: "02",
     title: "Hoa đỏ",
-    text: "Váy bồng, một bó hoa đỏ, và hai người đứng cạnh nhau.",
+    text: "Quế khoác tay Hiếu.",
     photo: shot(
       "a05",
       1200,
@@ -217,7 +217,7 @@ export const moments = [
   {
     index: "03",
     title: "Lời hứa",
-    text: "Trước rèm đỏ, Quế cầm tờ lời hứa và Hiếu cầm bó hoa.",
+    text: "Quế cầm tờ lời hứa, Hiếu cầm hoa.",
     photo: shot(
       "a13",
       1200,

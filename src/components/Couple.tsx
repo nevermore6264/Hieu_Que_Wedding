@@ -47,10 +47,23 @@ function Person({
 export function Couple() {
   return (
     <section id="doi-uyen-uong" className="paper-ground px-6 py-16 text-center md:py-24">
+      <style>{`
+        @media (min-width: 768px) {
+          #doi-uyen-uong .couple-seal {
+            align-self: start !important;
+            height: auto !important;
+            justify-content: flex-start !important;
+            margin-top: calc((17.5rem * 1.25 - 10.8rem) / 2) !important;
+          }
+        }
+      `}</style>
       <div className="mx-auto max-w-5xl">
         <p className="text-[11px] tracking-[0.38em] text-gold uppercase">Đôi uyên ương</p>
         <p className="mt-4 font-serif text-3xl leading-snug italic">Một chuyện tình giản dị.</p>
-        <div className="stagger mt-12 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6">
+        <div
+          className="stagger mt-12 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6"
+          style={{ alignItems: "start" }}
+        >
           <Person person={wedding.groom} from="left" />
           <div className="couple-seal">
             <span className="couple-rule" aria-hidden />
