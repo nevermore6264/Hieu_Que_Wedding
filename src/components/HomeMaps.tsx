@@ -27,7 +27,7 @@ export function HomeMaps() {
 
   return (
     <div className="home-maps">
-      <div className="home-grid">
+      <div className={`home-grid${wedding.homes.length === 1 ? " is-single" : ""}`}>
         {wedding.homes.map((home) => {
           const map = mapsEmbed(home.address, home.map);
           const href = mapsHref(home.address, home.map);

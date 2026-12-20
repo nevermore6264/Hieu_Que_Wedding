@@ -2410,6 +2410,12 @@ html:has(.cover) body {
   .home-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .home-grid.is-single {
+    grid-template-columns: minmax(0, 28rem);
+    justify-content: center;
+    justify-items: stretch;
+  }
 }
 
 .hero-stage {
