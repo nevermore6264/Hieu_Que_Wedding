@@ -12,6 +12,7 @@ import { Moments } from "@/components/Moments";
 import { MusicToggle } from "@/components/MusicToggle";
 import { Nav } from "@/components/Nav";
 import { Rsvp } from "@/components/Rsvp";
+import { Snowfall } from "@/components/Snowfall";
 import { weddingJsonLd } from "@/lib/wedding";
 
 export default function HomePage() {
@@ -27,6 +28,7 @@ export default function HomePage() {
       <SiteMotion />
       <Nav />
       <MusicToggle />
+      <Snowfall />
       <div className="invite">
         <main>
           <Hero />

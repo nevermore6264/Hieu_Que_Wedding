@@ -18,10 +18,17 @@ export function SiteMotion() {
       if (hero) {
         if (reduce) {
           hero.style.setProperty("--hero", "0");
+          hero.style.setProperty("--hero-copy", "0");
         } else {
           const rect = hero.getBoundingClientRect();
-          const passed = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.72)));
+          const passed = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.62)));
           hero.style.setProperty("--hero", passed.toFixed(3));
+          const copy = hero.querySelector<HTMLElement>(".hero-copy");
+          if (copy) {
+            const box = copy.getBoundingClientRect();
+            const leave = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height * 0.42)));
+            hero.style.setProperty("--hero-copy", leave.toFixed(3));
+          }
         }
       }
       const spine = document.querySelector<HTMLElement>(".spine");

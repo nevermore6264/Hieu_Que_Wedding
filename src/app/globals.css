@@ -182,6 +182,7 @@ body {
 
 .hero-ground {
   --hero: 0;
+  --hero-copy: 0;
   overflow-x: clip;
   isolation: isolate;
   background-color: #f3ece2;
@@ -733,6 +734,15 @@ a[href^="#"]:hover {
 .album-slot:active .album-mat,
 .album-slot:active .album-side {
   transform: scale(0.985);
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .scroll-progress {
@@ -2419,13 +2429,29 @@ html:has(.cover) body {
 }
 
 .hero-stage {
-  transform: translate3d(0, calc(var(--hero) * -28px), 0) scale(calc(1 + var(--hero) * 0.08));
-  transform-origin: center 40%;
+  transform: translate3d(0, calc(var(--hero) * -64px), 0) scale(calc(1 + var(--hero) * 0.16));
+  transform-origin: center 38%;
+  opacity: calc(1 - var(--hero) * 0.28);
+  will-change: transform, opacity;
 }
 
 .hero-copy {
-  transform: translate3d(0, calc(var(--hero) * -48px), 0);
-  opacity: calc(1 - var(--hero) * 0.72);
+  transform: translate3d(0, calc(var(--hero-copy) * -72px), 0);
+  opacity: calc(1 - var(--hero-copy));
+  will-change: transform, opacity;
+}
+
+.hero-ground .hero-glow-photo {
+  transform: translate3d(0, calc(var(--hero) * 36px), 0);
+}
+
+.hero-ground .hero-glow-names {
+  transform: translate3d(0, calc(var(--hero-copy) * -28px), 0);
+  opacity: calc(1 - var(--hero-copy) * 0.7);
+}
+
+.hero-corner {
+  opacity: calc(1 - var(--hero) * 0.85);
 }
 
 .hero-when {
@@ -2733,7 +2759,8 @@ html:has(.cover) body {
     animation: none;
   }
 
-  .page-loader {
+  .page-loader,
+  .snowfall {
     display: none;
   }
 
@@ -2756,7 +2783,10 @@ html:has(.cover) body {
   }
 
   .hero-stage,
-  .hero-copy {
+  .hero-copy,
+  .hero-ground .hero-glow-photo,
+  .hero-ground .hero-glow-names,
+  .hero-corner {
     transform: none !important;
     opacity: 1 !important;
   }
