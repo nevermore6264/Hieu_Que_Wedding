@@ -16,6 +16,12 @@ export type RsvpEntry = {
   createdAt: string;
 };
 
+export type PublicWish = {
+  id: string;
+  name: string;
+  message: string;
+};
+
 const file = path.join(process.cwd(), "data", "rsvp.json");
 const eventIds = new Set(wedding.events.map((event) => event.id));
 
@@ -72,6 +78,17 @@ async function readFileEntries() {
 
 export function readRsvps() {
   return run(readFileEntries);
+}
+
+export async function readPublicWishes(): Promise<PublicWish[]> {
+  const entries = await readRsvps();
+  return entries
+    .filter((entry) => entry.message.trim().length > 0)
+    .map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      message: entry.message,
+    }));
 }
 
 export function addRsvp(entry: RsvpEntry) {

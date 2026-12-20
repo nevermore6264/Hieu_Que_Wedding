@@ -71,6 +71,11 @@ async function main() {
     ],
     F: ["Chưa rõ", "Có", "Không"],
     G: ["Hiếu", "Quế", "Cả hai", "Bố mẹ nhà trai", "Bố mẹ nhà gái"],
+    H: ["Chưa hỏi", "Có", "Không"],
+    I: ["25/12", "26/12", "Cả hai ngày"],
+    J: ["Xe 1", "Xe 2", "Xe 3", "Xe 4", "Xe 5", "Xe 6", "Xe 7", "Xe 8", "Xe 9", "Xe 10"],
+    K: ["Xe 4 chỗ", "Xe 7 chỗ", "Xe 16 chỗ", "Xe 29 chỗ", "Xe 45 chỗ", "Xe máy", "Khác"],
+    L: ["Nhà trai Ninh Bình", "Nhà gái Tuyên Quang", "Hà Nội", "Khác"],
   };
   Object.entries(catalogs).forEach(([col, values]) => {
     values.forEach((value, index) => {
@@ -102,22 +107,22 @@ async function main() {
     oddFooter: "&LHiếu & Quế · 26.12.2026&RTrang &P / &N",
   };
 
-  guests.mergeCells("A1:P1");
+  guests.mergeCells("A1:R1");
   guests.getCell("A1").value = "DANH SÁCH KHÁCH MỜI  ·  TRẦN TRUNG HIẾU  &  TƯỚNG THỊ QUẾ";
   guests.getCell("A1").font = { name: "Calibri", size: 18, bold: true, color: { argb: white } };
   guests.getCell("A1").fill = fill(cinnabar);
   guests.getCell("A1").alignment = { vertical: "middle", horizontal: "left", indent: 1 };
 
-  guests.mergeCells("A2:P2");
+  guests.mergeCells("A2:R2");
   guests.getCell("A2").value =
     "Bữa ăn thân mật 17:00 · Thứ Sáu 25/12/2026     ·     Lễ cưới 14:00 · Thứ Bảy 26/12/2026 · Nhà trai, TDP Yên Đô, Phường Duy Tân, Ninh Bình";
   guests.getCell("A2").font = { name: "Calibri", size: 11, color: { argb: ink } };
   guests.getCell("A2").fill = fill(goldSoft);
   guests.getCell("A2").alignment = { vertical: "middle", horizontal: "left", indent: 1 };
 
-  guests.mergeCells("A3:P3");
+  guests.mergeCells("A3:R3");
   guests.getCell("A3").value =
-    "Điền từ dòng 5. Dán link Facebook vào cột H (dạng https://facebook.com/...). Cột I tự mở trang. Lọc tiêu đề để xem ai chưa mời. Xóa dòng ví dụ số 1 trước khi dùng.";
+    "Điền từ dòng 5. Cột M chốt Đăng ký xe: Có / Không / Chưa hỏi. Nếu Có thì ghi số người, ngày đi, điểm đón, rồi gán Xe xếp. Lọc Đăng ký xe = Có và Xe xếp trống để xem ai cần xếp xe.";
   guests.getCell("A3").font = { name: "Calibri", size: 10, italic: true, color: { argb: muted } };
   guests.getCell("A3").fill = fill(ivory);
   guests.getCell("A3").alignment = { vertical: "middle", horizontal: "left", indent: 1, wrapText: true };
@@ -129,15 +134,17 @@ async function main() {
     "Quan hệ",
     "Phía",
     "Số điện thoại",
-    "Zalo",
     "Link Facebook",
-    "Mở FB",
-    "Kết bạn",
     "Trạng thái mời",
     "Số người",
     "Bữa 25/12",
     "Lễ 26/12",
     "Người mời",
+    "Đăng ký xe",
+    "Số người đi xe",
+    "Ngày đi xe",
+    "Điểm đón",
+    "Xe xếp",
     "Ghi chú",
   ];
 
@@ -150,7 +157,7 @@ async function main() {
     cell.border = border();
   });
 
-  const widths = [6, 28, 12, 24, 14, 16, 16, 36, 14, 20, 24, 12, 14, 14, 18, 32];
+  const widths = [6, 28, 12, 24, 14, 16, 36, 24, 12, 14, 14, 18, 14, 16, 14, 24, 12, 32];
   widths.forEach((width, index) => {
     guests.getColumn(index + 1).width = width;
   });
@@ -166,15 +173,18 @@ async function main() {
     D: "Bạn chú rể",
     E: "Nhà trai",
     F: "0900000000",
-    G: "0900000000",
-    H: "https://facebook.com/ten.nguoi.dung",
-    J: "Đã kết bạn",
-    K: "Chưa mời",
-    L: 2,
+    G: "https://facebook.com/ten.nguoi.dung",
+    H: "Chưa mời",
+    I: 2,
+    J: "Có",
+    K: "Có",
+    L: "Hiếu",
     M: "Có",
-    N: "Có",
-    O: "Hiếu",
-    P: "Ví dụ — xóa dòng này",
+    N: 2,
+    O: "Cả hai ngày",
+    P: "Nhà trai Ninh Bình",
+    Q: "Xe 1",
+    R: "Ví dụ — xóa dòng này",
   };
 
   for (let row = FIRST; row <= LAST; row++) {
@@ -182,35 +192,38 @@ async function main() {
     guests.getRow(row).height = 22;
 
     guests.getCell(row, 1).value = { formula: `ROW()-4` };
-    guests.getCell(row, 9).value = {
-      formula: `IF(H${row}="","",HYPERLINK(H${row},"Mở Facebook"))`,
-    };
 
     if (row === FIRST) {
       Object.entries(example).forEach(([col, value]) => {
         guests.getCell(`${col}${row}`).value = value;
       });
+      guests.getCell(`G${row}`).value = {
+        text: example.G,
+        hyperlink: example.G,
+      };
     }
 
-    for (let col = 1; col <= 16; col++) {
+    for (let col = 1; col <= 18; col++) {
       const cell = guests.getCell(row, col);
       const isExample = row === FIRST;
       cell.font = {
         name: "Calibri",
         size: 11,
         italic: isExample,
-        color: { argb: isExample ? muted : col === 9 ? "1D4E89" : ink },
-        underline: col === 9,
+        color: { argb: isExample ? muted : col === 7 ? "1D4E89" : ink },
+        underline: col === 7 && row === FIRST,
       };
       cell.fill = fill(isExample ? "F3E6D8" : stripe);
       cell.border = border();
       cell.alignment = {
         vertical: "middle",
-        horizontal: col === 1 || col === 12 ? "center" : "left",
-        indent: col === 1 || col === 12 ? 0 : 1,
+        horizontal: col === 1 || col === 9 || col === 13 || col === 14 || col === 15 || col === 17 ? "center" : "left",
+        indent: col === 1 || col === 9 || col === 13 || col === 14 || col === 15 || col === 17 ? 0 : 1,
       };
     }
-    guests.getCell(row, 12).numFmt = "0";
+    guests.getCell(row, 6).numFmt = "@";
+    guests.getCell(row, 9).numFmt = "0";
+    guests.getCell(row, 14).numFmt = "0";
   }
 
   function list(col, letter, count) {
@@ -227,14 +240,16 @@ async function main() {
   list("C", "A", catalogs.A.length);
   list("D", "B", catalogs.B.length);
   list("E", "C", catalogs.C.length);
-  list("J", "D", catalogs.D.length);
-  list("K", "E", catalogs.E.length);
-  list("M", "F", catalogs.F.length);
-  list("N", "F", catalogs.F.length);
-  list("O", "G", catalogs.G.length);
+  list("H", "E", catalogs.E.length);
+  list("J", "F", catalogs.F.length);
+  list("K", "F", catalogs.F.length);
+  list("L", "G", catalogs.G.length);
+  list("M", "H", catalogs.H.length);
+  list("O", "I", catalogs.I.length);
+  list("Q", "J", catalogs.J.length);
 
-  guests.autoFilter = { from: "A4", to: `P${LAST}` };
-  guests.autoFilter = `A4:P${LAST}`;
+  guests.autoFilter = { from: "A4", to: `R${LAST}` };
+  guests.autoFilter = `A4:R${LAST}`;
 
   const summary = workbook.addWorksheet("Tổng hợp", {
     views: [{ showGridLines: false }],
@@ -264,17 +279,23 @@ async function main() {
 
   const blocks = [
     ["B5", "Đã ghi tên", { formula: named() }],
-    ["D5", "Tổng số người", { formula: `SUM('Khách mời'!L${FIRST}:L${LAST})` }],
-    ["B8", "Chưa mời", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Chưa mời")` }],
-    ["D8", "Đã nhắn Facebook", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Đã nhắn Facebook")` }],
-    ["B11", "Đã mời, chờ trả lời", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Đã mời, chờ trả lời")` }],
-    ["D11", "Xác nhận đến", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Xác nhận đến")` }],
-    ["B14", "Có thể đến", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Có thể đến")` }],
-    ["D14", "Không đến được", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Không đến được")` }],
+    ["D5", "Tổng số người", { formula: `SUM('Khách mời'!I${FIRST}:I${LAST})` }],
+    ["B8", "Chưa mời", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Chưa mời")` }],
+    ["D8", "Đã nhắn Facebook", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Đã nhắn Facebook")` }],
+    ["B11", "Đã mời, chờ trả lời", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Đã mời, chờ trả lời")` }],
+    ["D11", "Xác nhận đến", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Xác nhận đến")` }],
+    ["B14", "Có thể đến", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Có thể đến")` }],
+    ["D14", "Không đến được", { formula: `COUNTIF('Khách mời'!H${FIRST}:H${LAST},"Không đến được")` }],
     ["B17", "Nhà trai", { formula: `COUNTIF('Khách mời'!E${FIRST}:E${LAST},"Nhà trai")` }],
     ["D17", "Nhà gái", { formula: `COUNTIF('Khách mời'!E${FIRST}:E${LAST},"Nhà gái")` }],
-    ["B20", "Có mặt bữa 25/12", { formula: `COUNTIF('Khách mời'!M${FIRST}:M${LAST},"Có")` }],
-    ["D20", "Có mặt lễ 26/12", { formula: `COUNTIF('Khách mời'!N${FIRST}:N${LAST},"Có")` }],
+    ["B20", "Có mặt bữa 25/12", { formula: `COUNTIF('Khách mời'!J${FIRST}:J${LAST},"Có")` }],
+    ["D20", "Có mặt lễ 26/12", { formula: `COUNTIF('Khách mời'!K${FIRST}:K${LAST},"Có")` }],
+    ["B22", "Đăng ký xe", { formula: `COUNTIF('Khách mời'!M${FIRST}:M${LAST},"Có")` }],
+    ["D22", "Tổng người đi xe", { formula: `SUMIF('Khách mời'!M${FIRST}:M${LAST},"Có",'Khách mời'!N${FIRST}:N${LAST})` }],
+    ["B23", "Chưa hỏi xe", { formula: `SUMPRODUCT(('Khách mời'!B${FIRST}:B${LAST}<>"")*((('Khách mời'!M${FIRST}:M${LAST}="")+('Khách mời'!M${FIRST}:M${LAST}="Chưa hỏi"))>0))` }],
+    ["D23", "Chưa xếp xe", { formula: `COUNTIFS('Khách mời'!B${FIRST}:B${LAST},"<>",'Khách mời'!M${FIRST}:M${LAST},"Có",'Khách mời'!Q${FIRST}:Q${LAST},"")` }],
+    ["B24", "Không đi xe", { formula: `COUNTIF('Khách mời'!M${FIRST}:M${LAST},"Không")` }],
+    ["D24", "Số xe đã ghi", { formula: `COUNTA('Xe đi'!B5:B24)` }],
   ];
 
   blocks.forEach(([addr, label, value]) => {
@@ -290,7 +311,7 @@ async function main() {
     valueCell.numFmt = "#,##0";
   });
 
-  [5, 8, 11, 14, 17, 20].forEach((row) => {
+  [5, 8, 11, 14, 17, 20, 22, 23, 24].forEach((row) => {
     summary.getRow(row).height = 26;
     ["B", "C", "D", "E"].forEach((col) => {
       summary.getCell(`${col}${row}`).fill = fill(ivory);
@@ -298,27 +319,166 @@ async function main() {
     });
   });
 
-  summary.mergeCells("B23:F23");
-  summary.getCell("B23").value = "Cách dùng nhanh";
-  summary.getCell("B23").font = { name: "Calibri", size: 14, bold: true, color: { argb: ink } };
+  summary.mergeCells("B26:F26");
+  summary.getCell("B26").value = "Cách dùng nhanh";
+  summary.getCell("B26").font = { name: "Calibri", size: 14, bold: true, color: { argb: ink } };
 
   const steps = [
     "1. Mở sheet Khách mời, xóa dòng ví dụ Nguyễn Văn A.",
     "2. Mỗi khách một dòng: họ tên, xưng hô, quan hệ, phía nhà trai hay nhà gái.",
-    "3. Dán link Facebook vào cột Link Facebook. Bấm Mở FB để vào trang và gửi lời mời.",
+    "3. Dán link Facebook vào cột Link Facebook, bấm vào link để mở trang và gửi lời mời.",
     "4. Sau khi nhắn, đổi Trạng thái mời để khỏi sót người.",
     "5. Ghi số người dự kiến, rồi chọn Có / Không cho bữa 25/12 và lễ 26/12.",
-    "6. Lọc hàng tiêu đề màu đen để xem riêng nhóm Chưa mời hoặc Nhà gái.",
-    "7. Lời nhắn mẫu nằm ở sheet Lời mời. Sửa tên và xưng hô trước khi gửi.",
+    "6. Chốt Đăng ký xe: Có, Không hoặc Chưa hỏi. Nếu Có thì ghi số người, ngày đi và điểm đón.",
+    "7. Lọc Đăng ký xe = Có và Xe xếp trống để biết ai còn phải gán xe.",
+    "8. Mở sheet Xe đi, ghi biển số, tài xế, số chỗ. Cột Còn chỗ tự tính, số âm là quá tải.",
+    "9. Lời nhắn mẫu nằm ở sheet Lời mời. Sửa tên và xưng hô trước khi gửi.",
   ];
   steps.forEach((step, index) => {
-    const row = 24 + index;
+    const row = 27 + index;
     summary.mergeCells(`B${row}:F${row}`);
     summary.getCell(`B${row}`).value = step;
     summary.getCell(`B${row}`).font = { name: "Calibri", size: 12, color: { argb: ink } };
     summary.getCell(`B${row}`).alignment = { vertical: "middle", indent: 1 };
     summary.getRow(row).height = 22;
   });
+
+  const cars = workbook.addWorksheet("Xe đi", {
+    views: [{ state: "frozen", ySplit: 4, activeCell: "B5", showGridLines: false }],
+    pageSetup: {
+      paperSize: 9,
+      orientation: "landscape",
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+      horizontalCentered: true,
+    },
+  });
+  cars.mergeCells("A1:N1");
+  cars.getCell("A1").value = "ĐĂNG KÝ XE ĐI  ·  TRẦN TRUNG HIẾU  &  TƯỚNG THỊ QUẾ";
+  cars.getCell("A1").font = { name: "Calibri", size: 18, bold: true, color: { argb: white } };
+  cars.getCell("A1").fill = fill(cinnabar);
+  cars.getCell("A1").alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+  cars.mergeCells("A2:N2");
+  cars.getCell("A2").value =
+    "Mỗi xe một dòng. Cột Số khách tự cộng từ sheet Khách mời theo cột Xe xếp. Cột Còn chỗ = Số chỗ trừ Số khách.";
+  cars.getCell("A2").font = { name: "Calibri", size: 11, color: { argb: ink } };
+  cars.getCell("A2").fill = fill(goldSoft);
+  cars.getCell("A2").alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+  cars.mergeCells("A3:N3");
+  cars.getCell("A3").value =
+    "Chỉ xếp khách đã chốt Đăng ký xe = Có. Gán cùng tên Xe 1, Xe 2... trên sheet Khách mời. Xóa dòng ví dụ trước khi dùng.";
+  cars.getCell("A3").font = { name: "Calibri", size: 10, italic: true, color: { argb: muted } };
+  cars.getCell("A3").fill = fill(ivory);
+  cars.getCell("A3").alignment = { vertical: "middle", horizontal: "left", indent: 1, wrapText: true };
+  const carHeaders = [
+    "STT",
+    "Xe số",
+    "Loại xe",
+    "Biển số",
+    "Tài xế",
+    "SĐT tài xế",
+    "Số chỗ",
+    "Ngày đi",
+    "Giờ đi",
+    "Điểm đón",
+    "Điểm đến",
+    "Số khách",
+    "Còn chỗ",
+    "Ghi chú",
+  ];
+  carHeaders.forEach((header, index) => {
+    const cell = cars.getCell(4, index + 1);
+    cell.value = header;
+    cell.font = { name: "Calibri", size: 11, bold: true, color: { argb: white } };
+    cell.fill = fill(ink);
+    cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+    cell.border = border();
+  });
+  [6, 12, 14, 14, 20, 16, 12, 14, 12, 24, 22, 12, 12, 28].forEach((width, index) => {
+    cars.getColumn(index + 1).width = width;
+  });
+  cars.getRow(1).height = 32;
+  cars.getRow(2).height = 22;
+  cars.getRow(3).height = 32;
+  cars.getRow(4).height = 28;
+  for (let row = 5; row <= 24; row++) {
+    const stripe = (row - 5) % 2 === 0 ? paper : white;
+    const isExample = row === 5;
+    cars.getRow(row).height = 22;
+    cars.getCell(row, 1).value = { formula: "ROW()-4" };
+    cars.getCell(row, 12).value = {
+      formula: `IF(B${row}="","",SUMIF('Khách mời'!$Q$5:$Q$124,B${row},'Khách mời'!$N$5:$N$124))`,
+    };
+    cars.getCell(row, 13).value = {
+      formula: `IF(B${row}="","",IF(G${row}="","",G${row}-L${row}))`,
+    };
+    if (isExample) {
+      cars.getCell(row, 2).value = "Xe 1";
+      cars.getCell(row, 3).value = "Xe 7 chỗ";
+      cars.getCell(row, 4).value = "30A-000.00";
+      cars.getCell(row, 5).value = "Nguyễn Văn B";
+      cars.getCell(row, 6).value = "0900000000";
+      cars.getCell(row, 7).value = 7;
+      cars.getCell(row, 8).value = "Cả hai ngày";
+      cars.getCell(row, 9).value = "07:00";
+      cars.getCell(row, 10).value = "Nhà trai Ninh Bình";
+      cars.getCell(row, 11).value = "Nhà gái Tuyên Quang";
+      cars.getCell(row, 14).value = "Ví dụ — xóa dòng này";
+    }
+    for (let col = 1; col <= 14; col++) {
+      const cell = cars.getCell(row, col);
+      cell.font = {
+        name: "Calibri",
+        size: 11,
+        italic: isExample,
+        color: { argb: isExample ? muted : ink },
+      };
+      cell.fill = fill(isExample ? "F3E6D8" : stripe);
+      cell.border = border();
+      cell.alignment = {
+        vertical: "middle",
+        horizontal: col === 1 || col === 7 || col === 12 || col === 13 ? "center" : "left",
+      };
+    }
+    cars.getCell(row, 6).numFmt = "@";
+    cars.getCell(row, 7).numFmt = "0";
+    cars.getCell(row, 12).numFmt = "0";
+    cars.getCell(row, 13).numFmt = "0";
+  }
+  cars.dataValidations.add("B5:B24", {
+    type: "list",
+    allowBlank: true,
+    formulae: [`'Danh mục'!$J$1:$J$${catalogs.J.length}`],
+    showErrorMessage: true,
+    errorTitle: "Chọn trong danh sách",
+    error: "Hãy chọn một giá trị có sẵn, hoặc để trống.",
+  });
+  cars.dataValidations.add("C5:C24", {
+    type: "list",
+    allowBlank: true,
+    formulae: [`'Danh mục'!$K$1:$K$${catalogs.K.length}`],
+    showErrorMessage: true,
+    errorTitle: "Chọn trong danh sách",
+    error: "Hãy chọn một giá trị có sẵn, hoặc để trống.",
+  });
+  cars.dataValidations.add("H5:H24", {
+    type: "list",
+    allowBlank: true,
+    formulae: [`'Danh mục'!$I$1:$I$${catalogs.I.length}`],
+    showErrorMessage: true,
+    errorTitle: "Chọn trong danh sách",
+    error: "Hãy chọn một giá trị có sẵn, hoặc để trống.",
+  });
+  cars.dataValidations.add("K5:K24", {
+    type: "list",
+    allowBlank: true,
+    formulae: [`'Danh mục'!$L$1:$L$${catalogs.L.length}`],
+    showErrorMessage: true,
+    errorTitle: "Chọn trong danh sách",
+    error: "Hãy chọn một giá trị có sẵn, hoặc để trống.",
+  });
+  cars.autoFilter = "A4:N24";
 
   const message = workbook.addWorksheet("Lời mời", {
     views: [{ showGridLines: false }],
@@ -392,10 +552,12 @@ async function main() {
   guests.properties.tabColor = { argb: cinnabar };
   summary.properties.tabColor = { argb: gold };
   message.properties.tabColor = { argb: "1D4E89" };
+  cars.properties.tabColor = { argb: "1D4E89" };
   guests.orderNo = 1;
   summary.orderNo = 2;
   message.orderNo = 3;
-  lists.orderNo = 4;
+  cars.orderNo = 4;
+  lists.orderNo = 5;
   workbook.views = [{ activeTab: 0 }];
   workbook.calcProperties.fullCalcOnLoad = true;
 

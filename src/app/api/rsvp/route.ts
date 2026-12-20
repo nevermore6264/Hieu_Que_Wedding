@@ -1,6 +1,14 @@
-import { addRsvp, parseRsvp } from "@/lib/rsvp-book";
+import { addRsvp, parseRsvp, readPublicWishes } from "@/lib/rsvp-book";
 
 export const instant = false;
+
+export async function GET() {
+  const wishes = await readPublicWishes();
+  return Response.json(
+    { wishes },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: Request) {
   let body: unknown;

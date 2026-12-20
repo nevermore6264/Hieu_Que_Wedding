@@ -243,6 +243,15 @@ export function displayDate() {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
+/** Link mở Google Maps ở tab mới. Ưu tiên link đã ghim, không có thì tìm theo địa chỉ. */
+export function mapsHref(address: string, map = "") {
+  const direct = map.trim();
+  if (direct) return direct;
+  const query = address.trim();
+  if (!query) return "";
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 /** Bản đồ nhúng ngay trên thiệp, không mở sang trang Google Maps. */
 export function mapsEmbed(address: string, map = "") {
   const direct = map.trim();

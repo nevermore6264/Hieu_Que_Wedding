@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { mapsEmbed, wedding } from "@/lib/wedding";
+import { mapsEmbed, mapsHref, wedding } from "@/lib/wedding";
 
 export function HomeMaps() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -30,6 +30,7 @@ export function HomeMaps() {
       <div className="home-grid">
         {wedding.homes.map((home) => {
           const map = mapsEmbed(home.address, home.map);
+          const href = mapsHref(home.address, home.map);
           const open = openId === home.id;
           return (
             <div key={home.id} className="motion-item">
@@ -39,9 +40,20 @@ export function HomeMaps() {
                 {home.place.trim() && home.address.trim() ? (
                   <p className="home-address">{home.address}</p>
                 ) : null}
+                {href ? (
+                  <a
+                    className="home-map-link"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Xem bản đồ
+                  </a>
+                ) : null}
                 {map ? (
                   <button
                     type="button"
+                    className="home-map-toggle"
                     aria-expanded={open}
                     onClick={() => setOpenId(open ? null : home.id)}
                   >

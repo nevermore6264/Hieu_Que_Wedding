@@ -17,6 +17,14 @@ type Entry = {
   createdAt: string;
 };
 
+type Wish = {
+  id: string;
+  name: string;
+  message: string;
+};
+
+const WISH_PAGE = 6;
+
 const STORAGE_KEY = "hieu-que-rsvp";
 
 const attendanceLabel: Record<Attendance, string> = {
@@ -36,9 +44,28 @@ function readEntries(): Entry[] {
   }
 }
 
+function localWishes(entries: Entry[]): Wish[] {
+  return entries
+    .filter((entry) => entry.message.trim().length > 0)
+    .map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      message: entry.message,
+    }));
+}
+
+async function loadWishes(): Promise<Wish[]> {
+  const response = await fetch("/api/rsvp", { cache: "no-store" });
+  if (!response.ok) throw new Error("wishes");
+  const data = (await response.json()) as { wishes?: Wish[] };
+  if (!Array.isArray(data.wishes)) return [];
+  return data.wishes.filter((wish) => wish?.name && wish.message?.trim());
+}
+
 export function Rsvp() {
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [ready, setReady] = useState(false);
+  const [wishes, setWishes] = useState<Wish[]>([]);
+  const [shown, setShown] = useState(WISH_PAGE);
   const [name, setName] = useState("");
   const [attendance, setAttendance] = useState<Attendance | "">("");
   const [message, setMessage] = useState("");
@@ -48,8 +75,11 @@ export function Rsvp() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    setEntries(readEntries());
-    setReady(true);
+    const stored = readEntries();
+    setEntries(stored);
+    loadWishes()
+      .then(setWishes)
+      .catch(() => setWishes(localWishes(stored)));
   }, []);
 
   const summaryOf = (entry: Entry) =>
@@ -103,9 +133,25 @@ export function Rsvp() {
       if (!response.ok) throw new Error("save");
       setSaved(true);
       setError("");
+      try {
+        setWishes(await loadWishes());
+      } catch {
+        if (payload.message) {
+          setWishes((current) => [
+            { id: entry.id, name: entry.name, message: payload.message },
+            ...current.filter((wish) => wish.id !== entry.id),
+          ]);
+        }
+      }
     } catch {
       setSaved(false);
       setError("Chưa gửi được về hai gia đình. Quý khách sao chép và gửi qua Zalo giúp.");
+      if (payload.message) {
+        setWishes((current) => [
+          { id: entry.id, name: entry.name, message: payload.message },
+          ...current.filter((wish) => wish.id !== entry.id),
+        ]);
+      }
     }
   };
 
@@ -115,7 +161,7 @@ export function Rsvp() {
     setCopied(true);
   };
 
-  const wishes = entries.filter((entry) => entry.message);
+  const visibleWishes = wishes.slice(0, shown);
   const field =
     "w-full border border-gold/45 bg-white px-5 py-3.5 text-[15px] text-ink outline-none placeholder:text-[#9a8d7c] focus:border-gold";
 
@@ -200,17 +246,26 @@ export function Rsvp() {
         </form>
       </div>
 
-      {ready && wishes.length > 0 ? (
+      {wishes.length > 0 ? (
         <div className="mx-auto mt-14 w-full max-w-3xl px-5">
           <p className="text-center text-[11px] tracking-[0.38em] text-gold uppercase">Lời chúc</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {wishes.map((entry) => (
-              <blockquote key={entry.id} className="rounded-[1.4rem] border border-gold/25 bg-white px-5 py-5">
-                <p className="font-serif text-2xl leading-snug">“{entry.message}”</p>
-                <footer className="mt-3 text-[11px] tracking-[0.22em] text-gold uppercase">{entry.name}</footer>
+            {visibleWishes.map((wish) => (
+              <blockquote key={wish.id} className="rounded-[1.4rem] border border-gold/25 bg-white px-5 py-5">
+                <p className="font-serif text-2xl leading-snug">“{wish.message}”</p>
+                <footer className="mt-3 text-[11px] tracking-[0.22em] text-gold uppercase">{wish.name}</footer>
               </blockquote>
             ))}
           </div>
+          {shown < wishes.length ? (
+            <button
+              type="button"
+              onClick={() => setShown((count) => count + WISH_PAGE)}
+              className="mx-auto mt-6 flex min-h-11 items-center justify-center text-[11px] tracking-[0.22em] text-gold uppercase"
+            >
+              Xem thêm lời chúc
+            </button>
+          ) : null}
         </div>
       ) : null}
     </section>
