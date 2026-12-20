@@ -111,6 +111,7 @@ export function InvitationCover() {
           <p className="mt-8 font-serif text-[clamp(2.35rem,5.4vw,3.15rem)] leading-tight">Trung Hiếu</p>
           <p className="my-3 font-serif text-3xl text-gold-2 italic">&</p>
           <p className="font-serif text-[clamp(2.35rem,5.4vw,3.15rem)] leading-tight">Nguyệt Quế</p>
+          <p className="cover-date">26.12.2026</p>
           <span className="cover-rule" aria-hidden />
           <button type="button" onClick={open} className="cover-open">
             <span className="cover-open-ring" aria-hidden />

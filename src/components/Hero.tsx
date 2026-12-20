@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Ornament } from "@/components/Ornament";
-import { couplePhoto, wedding } from "@/lib/wedding";
+import { quotePhoto, wedding } from "@/lib/wedding";
 
 export function Hero() {
   const weddingDay = wedding.events.find((event) => event.id === "le-cuoi");
@@ -58,15 +58,14 @@ export function Hero() {
       <span className="hero-corner is-tr" aria-hidden />
       <span className="hero-corner is-bl" aria-hidden />
       <div className="hero-stage relative z-10">
-        <div className="moon-gate hero-in mx-auto aspect-[3/4] h-[min(76svh,720px)] w-auto max-w-[92vw]">
+        <div className="hero-frame hero-in mx-auto">
           <Image
-            src={couplePhoto.src}
-            alt={couplePhoto.alt}
-            width={couplePhoto.width}
-            height={couplePhoto.height}
+            src={quotePhoto.src}
+            alt={quotePhoto.alt}
+            fill
             priority
-            sizes="(max-width: 768px) 90vw, 640px"
-            className="hero-photo h-full w-full object-cover object-[center_18%]"
+            sizes="(max-width: 768px) 92vw, 42vw"
+            className="hero-photo object-cover object-[center_68%]"
           />
         </div>
       </div>
@@ -101,6 +100,12 @@ export function Hero() {
           <div className="hero-in mt-6" style={{ animationDelay: "0.86s" }}>
             <Ornament />
           </div>
+          <p className="hero-date hero-in" style={{ animationDelay: "0.94s" }}>
+            25 · 26 tháng 12, 2026
+          </p>
+          <p className="hero-lunar hero-in" style={{ animationDelay: "0.98s" }}>
+            {wedding.lunarLabel}
+          </p>
           {meal || weddingDay?.hour ? (
             <div className="hero-when hero-in" style={{ animationDelay: "1.05s" }}>
               {meal ? (

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { wedding } from "@/lib/wedding";
 
 function Person({
@@ -13,6 +14,15 @@ function Person({
         <p className="plaque-mark" aria-hidden>
           {person.shortName}
         </p>
+        <div className="couple-portrait">
+          <Image
+            src={person.portrait}
+            alt={person.name}
+            fill
+            sizes="(max-width: 768px) 70vw, 280px"
+            className="object-cover object-[center_18%]"
+          />
+        </div>
         <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{person.role}</p>
         <h3 className="mt-2 font-serif text-4xl leading-tight font-medium">{person.name}</h3>
         {person.parents ? <p className="mt-2 text-sm leading-6 text-muted">{person.parents}</p> : null}
