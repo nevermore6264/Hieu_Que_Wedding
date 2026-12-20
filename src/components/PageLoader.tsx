@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { wedding } from "@/lib/wedding";
 
 export function PageLoader() {
   const [done, setDone] = useState(false);
@@ -24,7 +25,12 @@ export function PageLoader() {
       <p className="page-loader-seal" aria-hidden>
         囍
       </p>
-      <p className="page-loader-names">Trung Hiếu & Nguyệt Quế</p>
+      <p className="page-loader-names">
+        <span>{wedding.groom.shortName}</span>
+        <span className="page-loader-amp">&</span>
+        <span>{wedding.bride.shortName}</span>
+      </p>
+      <span className="page-loader-rule" aria-hidden />
     </div>
   );
 }

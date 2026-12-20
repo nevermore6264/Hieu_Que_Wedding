@@ -5,7 +5,16 @@ export function Invitation() {
   return (
     <section id="loi-moi" className="paper-ground px-5 py-20 md:py-28">
       <div className="letter-sheet motion-item mx-auto max-w-2xl">
-        <div className="letter-panel px-6 py-12 text-center md:px-16 md:py-16">
+        <div className="letter-panel px-4 py-12 text-center md:px-16 md:py-16">
+          <div className="family-grid">
+            {wedding.families.map((family) => (
+              <div key={family.title} className="family-side">
+                <p className="family-kicker">{family.title}</p>
+                <p className="family-name">{family.father}</p>
+                <p className="family-name">{family.mother}</p>
+              </div>
+            ))}
+          </div>
           <p className="seal-chop" aria-hidden>
             囍
           </p>

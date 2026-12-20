@@ -34,6 +34,12 @@ export type GiftSide = {
   qr: string;
 };
 
+export type FamilySide = {
+  title: string;
+  father: string;
+  mother: string;
+};
+
 export type Household = {
   id: string;
   title: string;
@@ -56,8 +62,7 @@ function shot(file: string, width: number, height: number, alt: string): Photo {
 
 /**
  * Thông tin thiệp cưới.
- * Ngày, giờ, địa điểm, tên bố mẹ, số điện thoại và tài khoản mừng cưới
- * đang để trống — điền vào các chuỗi bên dưới khi đã chốt.
+ * Ngày, giờ, địa điểm, số điện thoại đang để trống — điền vào các chuỗi bên dưới khi đã chốt.
  */
 export const wedding = {
   groom: {
@@ -76,6 +81,18 @@ export const wedding = {
     note: "Có Hiếu, một nụ cười cũng đủ.",
     portrait: "/photos/bride.webp?v=2",
   },
+  families: [
+    {
+      title: "Nhà trai",
+      father: "Ông Trần Văn Quyến",
+      mother: "Bà Lê Thị Hậu",
+    },
+    {
+      title: "Nhà gái",
+      father: "Ông Tướng Văn Tấm",
+      mother: "Bà Triệu Thị Hạt",
+    },
+  ] satisfies FamilySide[],
   /** Mốc đếm ngược: giờ lễ cưới tại nhà trai. */
   dateISO: "2026-12-26T14:00:00+07:00",
   dateLabel: "Thứ Bảy, 26 tháng 12, 2026",
@@ -195,12 +212,7 @@ export const moments = [
     index: "02",
     title: "Hoa đỏ",
     text: "Hoa đỏ, cho ngày khoác tay nhau.",
-    photo: shot(
-      "a05",
-      1200,
-      1800,
-      "Quế cầm bó hoa đỏ, Hiếu đứng cạnh",
-    ),
+    photo: shot("a05", 1200, 1800, "Quế cầm bó hoa đỏ, Hiếu đứng cạnh"),
   },
   {
     index: "03",
